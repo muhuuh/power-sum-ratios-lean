@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite this repository when you use the Lean proofs. See HISTORY.md for dates and earlier work."
-title: "Ratios of consecutive power sums are strictly log-convex · A Lean proof of a conjecture of van de Lune and te Riele"
+message: "Please cite the proof published on 9 December 2026. Version 1.0.0 also contains the strict version checked by Lean on 23 December. See HISTORY.md."
+title: "Van de Lune–te Riele conjecture · A Lean proof that ratios of consecutive power sums are strictly log-convex"
 type: software
 authors:
   - family-names: "Hornung"
     given-names: "Valentin"
     website: "https://github.com/muhuuh"
-date-released: "2026-12-23"
+date-released: "2026-12-09"
 version: "1.0.0"
 repository-code: "https://github.com/muhuuh/power-sum-ratios-lean"
 license: Apache-2.0
@@ -19,6 +19,7 @@ abstract: >-
   G. Bennett in an equivalent form due to P. Gao. The pointwise positivity of
   the second derivative is outside these statements.
 keywords:
+  - van de Lune–te Riele conjecture
   - power sums
   - logarithmic convexity
   - power means

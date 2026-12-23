@@ -23,7 +23,7 @@ The 9 December folder and the first commit here share the Git tree `4ebaf4e51e56
 
 ## What can be credited to this work?
 
-**The conjecture.** The proof covers every $n\ge2$ and every real exponent. It is the first published, machine-checked proof that we know of. We searched the web and arXiv up to 23 December 2026. We have not yet checked the citation lists in MathSciNet and zbMATH, and no specialist has reviewed the priority claim.
+**The conjecture.** The proof covers every $n\ge2$ and every real exponent. It is the first published, machine-checked proof that we know of. We searched the web, arXiv and zbMATH Open up to 23 December 2026. zbMATH Open does not list the 2005 report, so we could not look up its citations there. We have not searched MathSciNet, and no specialist has reviewed the priority claim.
 
 **The power-mean ratio.** For exponents up to 1, the result belongs to Bennett and Gao. The range above 1 is new here. It answers Bennett's question through an equivalence noted by Gao. We know Bennett's paper only through Gao and Jameson.
 

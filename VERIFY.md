@@ -36,7 +36,7 @@ The script checks the hashes and compiles fresh copies of the statement, the mai
 
 ## Automatic check
 
-GitHub runs the same script on a fresh Linux machine whenever the Lean files, the script or the workflow change. It installs the pinned Lean version, downloads the prebuilt Mathlib cache and compiles all three files. A green badge on the [homepage](README.md) means that the latest run passed. [Workflow](.github/workflows/lean.yml) · [Runs and logs](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
+GitHub runs the same script on a fresh Linux machine whenever the Lean files, the script or the workflow change. It installs the pinned Lean version, downloads the prebuilt Mathlib cache and compiles all three files. It then runs `leanchecker`, the replay tool that comes with Lean. The tool loads the compiled files and has the kernel check every declaration in `Proof.lean` and `Strict.lean` again, including the 191 certificate checks. To do the same on your computer, add `--replay` to the last command [above](#run-the-bundled-check). A green badge on the [homepage](README.md) means that the latest run passed. [Workflow](.github/workflows/lean.yml) · [Runs and logs](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
 
 ## Upstream record
 
@@ -92,7 +92,8 @@ The expected verdict is `accepted`. The final theorem should depend only on `pro
 | Main proof on a laptop, 7 December 2026 | Type match, three standard axioms, 539.9 s |
 | All three files on a laptop, 23 December 2026 | Type match, three standard axioms for each theorem, 768 s. [Record](verification/lean.txt) |
 | All three files on GitHub, 23 December 2026, Linux, fresh download of Mathlib | Type match, three standard axioms for each theorem, 776 s. [Record](verification/lean-linux.txt) |
+| The same check followed by a replay of both proof files, on GitHub, 23 December 2026 | Passed, 382 s. [Run](https://github.com/muhuuh/power-sum-ratios-lean/actions/runs/51337366851) |
 
 ## Not yet done
 
-We have not run an external kernel replay, for example with `lean4checker`. The main proof relies on 191 `decide +kernel` certificate checks. The Lean kernel evaluates them during the build, and a replay would recheck the finished proof terms independently of the elaborator.
+The replay uses the same kernel as the build. We have not run a separate implementation, such as [nanoda](https://github.com/ammkrn/nanoda_lib) or [lean4lean](https://github.com/digama0/lean4lean). Mathlib itself was not replayed.

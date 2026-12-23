@@ -6,6 +6,7 @@ authors:
   - family-names: "Hornung"
     given-names: "Valentin"
     website: "https://github.com/muhuuh"
+date-released: "2026-12-23"
 version: "1.0.0"
 repository-code: "https://github.com/muhuuh/power-sum-ratios-lean"
 license: Apache-2.0

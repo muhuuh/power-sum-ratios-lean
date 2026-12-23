@@ -26,7 +26,7 @@ git -C ../mathlib-power-sums rev-parse HEAD
 python3 verify.py ../mathlib-power-sums
 ```
 
-To check the archived version, download and extract `power-sum-ratios-lean-1.0.0.zip` from Zenodo ([DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539)). Open the extracted `power-sum-ratios-lean-1.0.0` folder and start at `elan toolchain install` in the commands above. The archive includes checksums for all files.
+To check the archived version, download and extract the ZIP file from Zenodo ([DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538)). Open the extracted folder whose name starts with `power-sum-ratios-lean` and start at `elan toolchain install` in the commands above. The archive includes checksums for all files.
 
 The revision must match the pin below. You can also pass the Mathlib directory from an existing Lake project to [verify.py](verify.py). On Windows, use `python -X utf8 verify.py PATH_TO_MATHLIB` with the same cached dependencies. Keep LF line endings for the Lean files.
 
@@ -62,7 +62,7 @@ The steps under [Run the upstream checker](#run-the-upstream-checker) rebuild th
 
 The first two files come from [the pinned statement](https://github.com/lefttosolve2/open-math-agents/blob/ecd663804e6821255d77df52102e548bbfb5ebed/statements/mo-107534.lean) and [the pinned proof](https://github.com/lefttosolve2/open-math-agents/blob/ecd663804e6821255d77df52102e548bbfb5ebed/proofs/mo-107534.lean). The statement module contains the catalog's placeholder for the target type. The axiom report for `OMA.solution` checks that the proof does not depend on that placeholder.
 
-`Strict.lean` is not part of the upstream repository. It imports the main proof and derives the strict version from it. `Second.lean` disproves the second conjecture. It was added after version 1.0.0, so the archived version does not contain it.
+`Strict.lean` is not part of the upstream repository. It imports the main proof and derives the strict version from it. `Second.lean` disproves the second conjecture. It is part of the project since version 1.1.0.
 
 The hashes are for the repository bytes with LF line endings. On Windows, compare against the raw blobs or use a checkout with `core.autocrlf=false`.
 

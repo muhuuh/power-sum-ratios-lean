@@ -60,7 +60,7 @@
 
 - *Filing the site's sub-cases one at a time.* Stopped after one, in favor of a single complete proof.
 - *Euler–Maclaurin strips for every exponent.* Their error terms outgrow the margin once $x$ is large compared with $\sqrt N$. They are kept for $0\le x\le3$, and for $3\le x\le10$ with $N\ge23$.
-- *One polynomial certificate per short interval of $x$ for each $N\le22$.* About 110 of them at roughly 150 s each would break the 30-minute limit. Replaced by structural splits of the square-root-free form.
+- *One polynomial certificate per short interval of exponents for each small list.* For $N\le22$, about 110 of them at roughly 150 s each would break the 30-minute limit. Replaced by structural splits of the square-root-free form.
 - *Generic `ring` and `nlinarith` on large certificates.* Replaced by kernel reflection and packed integer checks.
 
 ## How to cite

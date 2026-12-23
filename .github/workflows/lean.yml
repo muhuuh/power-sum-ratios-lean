@@ -1,0 +1,39 @@
+name: Lean check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - lean-toolchain
+      - verify.py
+      - .github/workflows/lean.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Lean
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain "$(cat "$GITHUB_WORKSPACE/lean-toolchain")"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download Mathlib and its prebuilt cache
+        run: |
+          git clone --branch v4.33.1 --depth 1 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          lake exe cache get
+
+      - name: Compile the proofs and check their axioms
+        run: python3 -u verify.py "$RUNNER_TEMP/mathlib"

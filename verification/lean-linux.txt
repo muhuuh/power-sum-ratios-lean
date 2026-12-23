@@ -1,0 +1,25 @@
+Power-sum ratios, 23 December 2026
+GitHub Actions, ubuntu-latest, run 51331960522, commit 297cfe1
+Same three Lean files and verify.py as in lean.txt
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Compiled the target in a fresh directory.
+Compiled Proof.lean after 720 s, 276 warnings
+Compiled Strict.lean after 769 s. Lean's report:
+OMA.solution : ∀ (n : ℕ),
+  2 ≤ n → ConvexOn ℝ Set.univ fun x => Real.log (OMA.S_mo_107534.powerSum (n + 1) x / OMA.S_mo_107534.powerSum n x)
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.strict_log_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.alzer_jagers_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.alzer_jagers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.gao_bennett' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.solution matches the target.
+OMA.solution: Classical.choice, Quot.sound, propext
+PowerSumRatio.strict_log_convexity: Classical.choice, Quot.sound, propext
+PowerSumRatio.alzer_jagers_slope: Classical.choice, Quot.sound, propext
+PowerSumRatio.alzer_jagers: Classical.choice, Quot.sound, propext
+PowerSumRatio.gao_bennett: Classical.choice, Quot.sound, propext
+PowerSumRatio.all_lengths: Classical.choice, Quot.sound, propext
+Elapsed seconds: 776

@@ -32,7 +32,7 @@ The script checks the hashes and compiles fresh copies of the statement, the mai
 
 **Why is there a `sorry` in the statement file?** The upstream framework separates the target from its solution. The guard checks the type of the target. An appeal to the placeholder as a proof would introduce `sorryAx`. The script rejects that and every other unexpected axiom.
 
-**Scope of the run.** On 23 December 2026 the bundled check passed on Windows, with fresh copies of the three files, a new compilation directory and a previously built Mathlib cache. It took 768 seconds while other jobs were running on the same laptop. Lean printed 276 linter and deprecation warnings for `Proof.lean` and none for `Strict.lean`. This run did not test a cold installation of Mathlib.
+**Scope of the run.** On 23 December 2026 the bundled check passed on Windows, with fresh copies of the three files, a new compilation directory and a previously built Mathlib cache. It took 768 seconds while other jobs were running on the same laptop. Lean printed 276 linter and deprecation warnings for `Proof.lean` and none for `Strict.lean`. This run did not test a fresh installation of Mathlib. The [automatic check](#automatic-check) on Linux does.
 
 ## Automatic check
 
@@ -90,7 +90,8 @@ The expected verdict is `accepted`. The final theorem should depend only on `pro
 |---|---|
 | Upstream CI on the pull request, 6 December 2026 | `success` |
 | Main proof on a laptop, 7 December 2026 | Type match, three standard axioms, 539.9 s |
-| All three files with [verify.py](verify.py), 23 December 2026 | Type match, three standard axioms for each theorem, 768 s |
+| All three files on a laptop, 23 December 2026 | Type match, three standard axioms for each theorem, 768 s. [Record](verification/lean.txt) |
+| All three files on GitHub, 23 December 2026, Linux, fresh download of Mathlib | Type match, three standard axioms for each theorem, 776 s. [Record](verification/lean-linux.txt) |
 
 ## Not yet done
 

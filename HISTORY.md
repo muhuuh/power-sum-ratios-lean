@@ -17,6 +17,9 @@
 | 9 December 2026 | The collection publishes the write-up, illustrated guide and verification guide. | [First edition](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) |
 | 15 December 2026 | Left to Solve reviews the statement and earlier work, and counts the problem as settled by this proof. | [Review on the problem page](https://lefttosolve.com/p/mo-107534) |
 | 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](lean/Strict.lean) |
+| 23 December 2026 | This repository starts with a byte-identical copy of the 9 December folder. It adds the strict version, the animation, new pages and an automatic Lean check. | [First commit](https://github.com/muhuuh/power-sum-ratios-lean/tree/7429525) |
+
+The 9 December folder and the first commit here share the Git tree `4ebaf4e51e568d18512b86304be15c880a71f89a`.
 
 ## What can be credited to this work?
 

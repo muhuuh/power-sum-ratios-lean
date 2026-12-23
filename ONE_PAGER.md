@@ -25,9 +25,11 @@ The figure shows the same comparison for other powers and two longer lists. Ever
 Forget the averages for a moment and look at the sums. Divide the sum for 1, 2, 3 by the sum for 1, 2.
 
 $$
-\frac{1^0+2^0+3^0}{1^0+2^0}=\frac32,\qquad
-\frac{1+2+3}{1+2}=2,\qquad
-\frac{1+4+9}{1+4}=\frac{14}{5}.
+\begin{aligned}
+\text{exponent }0:&\quad\frac{1+1+1}{1+1}=\frac32\\
+\text{exponent }1:&\quad\frac{1+2+3}{1+2}=2\\
+\text{exponent }2:&\quad\frac{1+4+9}{1+4}=\frac{14}{5}
+\end{aligned}
 $$
 
 From the first ratio to the second, multiply by $\frac43\approx1.33$. From the second to the third, multiply by $\frac75=1.4$. The next factor is $\frac{10}7\approx1.43$. **Each factor is larger than the one before.** That is the conjecture. It covers every list with at least two numbers, every starting exponent and every step size.

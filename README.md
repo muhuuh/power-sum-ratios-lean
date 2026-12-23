@@ -45,7 +45,7 @@ The rise keeps growing with the power. For this list it approaches 50% but never
 
 The averages follow from a stronger pattern in plain sums. Compare the sum of the powers of 1, 2, 3 with the sum of the powers of 1, 2, and raise the exponent $x$ step by step.
 
-| Exponent $x$ | $1^x+2^x$ | $1^x+2^x+3^x$ | Ratio | The ratio grew by the factor |
+| Exponent $x$ | $1^x+2^x$ | $1^x+2^x+3^x$ | Ratio | Growth factor |
 |---|---:|---:|---:|---:|
 | $0$ | 2 | 3 | $3/2$ | |
 | $1$ | 3 | 6 | $2$ | $4/3\approx1.333$ |
@@ -103,7 +103,7 @@ This is not automatic. The numbers 0 and 10 have variance 25. If 11 joins them, 
 
 **4. Let Lean do exact arithmetic.** In the tightest ranges, the claim comes down to polynomial inequalities on small boxes that cover the whole range. Lean checks them with whole numbers, without rounding. [The certificates](PROOF.md#certificates)
 
-**5. From "never smaller" to "always larger".** Steps 1 to 4 show that $\log Q_n$ is convex. If it were not strictly convex, it would have to be a straight line, because it is an analytic function. But it is positive everywhere and tends to 0 as $x\to-\infty$, which no straight line does. [The strictness argument](PROOF.md#scope-relative-to-the-2005-conjecture)
+**5. From convex to strictly convex.** Steps 1 to 4 show that $\log Q_n$ is convex. If it were not strictly convex, it would have to be a straight line, because it is an analytic function. But it is positive everywhere and tends to 0 as $x\to-\infty$, which no straight line does. [The strictness argument](PROOF.md#scope-relative-to-the-2005-conjecture)
 
 ## What Lean checked
 

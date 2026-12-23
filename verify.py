@@ -31,8 +31,9 @@ def require(ok, message):
 
 
 def main():
-    require(len(sys.argv) == 2, "Usage: python verify.py PATH_TO_MATHLIB")
-    lib = Path(sys.argv[1]).resolve()
+    args = [a for a in sys.argv[1:] if a != "--replay"]
+    require(len(args) == 1, "Usage: python verify.py [--replay] PATH_TO_MATHLIB")
+    lib = Path(args[0]).resolve()
     require((lib / ".lake/build/lib/lean/Mathlib.olean").is_file(),
             "Build the Mathlib cache first. See VERIFY.md.")
     rev = subprocess.check_output(["git", "-C", str(lib), "rev-parse", "HEAD"]).decode().strip()
@@ -53,8 +54,8 @@ def main():
         work = Path(temp)
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [work, *builds])),
                    ELAN_TOOLCHAIN=LEAN)
-        def run(*args):
-            p = subprocess.run(["lean", *args], cwd=work, env=env,
+        def run(*args, tool="lean"):
+            p = subprocess.run([tool, *args], cwd=work, env=env,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             output = p.stdout.decode("utf-8", errors="replace")
             if p.returncode:
@@ -86,6 +87,10 @@ def main():
             axioms = {x.strip() for x in matches[0].split(",")}
             require(axioms == {"propext", "Classical.choice", "Quot.sound"}, name + " " + repr(axioms))
             print(name + ":", ", ".join(sorted(axioms)))
+        if "--replay" in sys.argv:
+            # The kernel checks every declaration again from the compiled files.
+            print(run("-v", "Proof", "Strict", tool="leanchecker").strip())
+            print("Replayed Proof and Strict in the kernel.")
         print("Elapsed seconds:", round(time.monotonic() - started))
 
 

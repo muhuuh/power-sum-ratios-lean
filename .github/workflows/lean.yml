@@ -35,5 +35,5 @@ jobs:
           cd "$RUNNER_TEMP/mathlib"
           lake exe cache get
 
-      - name: Compile the proofs and check their axioms
-        run: python3 -u verify.py "$RUNNER_TEMP/mathlib"
+      - name: Compile the proofs, check their axioms and replay them
+        run: python3 -u verify.py --replay "$RUNNER_TEMP/mathlib"

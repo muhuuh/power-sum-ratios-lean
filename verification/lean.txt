@@ -1,0 +1,27 @@
+Power-sum ratios, 23 December 2026
+Standalone check using verify.py, Python 3.13, Windows, cached Mathlib
+Statement.lean SHA-256 52fc8283a9fbc5c53eb3fc1e358a534f0eb6874842b395897f5a36cb35e45738
+Proof.lean SHA-256 cfea6d3a73a4c47bb389da1abb8f9e619128a7e4f78c944e56edae62f80c4e3d
+Strict.lean SHA-256 a3c5b6959604f1b11c2ea31367a484a7bf036e9d14b1213f1e0268f4a1f4f918
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Compiled the target in a fresh directory.
+Compiled Proof.lean after 672 s, 276 warnings
+Compiled Strict.lean after 722 s. Lean's report:
+OMA.solution : ∀ (n : ℕ),
+  2 ≤ n → ConvexOn ℝ Set.univ fun x => Real.log (OMA.S_mo_107534.powerSum (n + 1) x / OMA.S_mo_107534.powerSum n x)
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.strict_log_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.alzer_jagers_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.alzer_jagers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.gao_bennett' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSumRatio.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.solution matches the target.
+OMA.solution: Classical.choice, Quot.sound, propext
+PowerSumRatio.strict_log_convexity: Classical.choice, Quot.sound, propext
+PowerSumRatio.alzer_jagers_slope: Classical.choice, Quot.sound, propext
+PowerSumRatio.alzer_jagers: Classical.choice, Quot.sound, propext
+PowerSumRatio.gao_bennett: Classical.choice, Quot.sound, propext
+PowerSumRatio.all_lengths: Classical.choice, Quot.sound, propext
+Elapsed seconds: 768

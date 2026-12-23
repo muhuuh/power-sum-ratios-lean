@@ -1,0 +1,18 @@
+Power-sum ratios, a 2005 conjecture of van de Lune and te Riele
+
+lean/Statement.lean and lean/Proof.lean have been copied without
+modification from https://github.com/lefttosolve2/open-math-agents
+at revision ecd663804e6821255d77df52102e548bbfb5ebed.
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+Licensed under the Apache License, Version 2.0.
+
+The statement is credited to @SulkBash and the proof to @muhuuh.
+
+lean/Strict.lean, the documentation, the figures and the scripts are not part
+of that repository. Copyright 2026 muhuuh, licensed under the Apache License,
+Version 2.0. The documentation revises the 9 December 2026 publication in
+https://github.com/muhuuh/open_math_solved.
+
+Mathlib and Lean are separate dependencies. The papers cited in the
+documentation remain credited to their authors.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite this repository when you use the Lean proofs. See HISTORY.md for dates and earlier work."
+title: "Ratios of consecutive power sums are strictly log-convex · A Lean proof of a conjecture of van de Lune and te Riele"
+type: software
+authors:
+  - family-names: "Hornung"
+    given-names: "Valentin"
+    website: "https://github.com/muhuuh"
+version: "1.0.0"
+repository-code: "https://github.com/muhuuh/power-sum-ratios-lean"
+license: Apache-2.0
+abstract: >-
+  A formal proof in Lean 4 that the ratio of consecutive power sums
+  (1^x + ... + (n+1)^x) / (1^x + ... + n^x) is strictly log-convex in the real
+  exponent x for every n ≥ 2, as J. van de Lune and H. J. J. te Riele
+  conjectured in 2005. The files also prove that the ratio of neighboring power
+  means strictly increases with the exponent, which settles a question of
+  G. Bennett in an equivalent form due to P. Gao. The pointwise positivity of
+  the second derivative is outside these statements.
+keywords:
+  - power sums
+  - logarithmic convexity
+  - power means
+  - Alzer–Jagers inequality
+  - Lean 4
+  - formal verification
+  - real analysis

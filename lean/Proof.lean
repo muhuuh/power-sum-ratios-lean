@@ -1,5 +1,24 @@
-import OMAStatements.S_mo_107534
-import Mathlib
+module
+
+public import Mathlib
+
+/-!
+# Ratios of consecutive power sums are strictly log-convex
+
+Adapted from the statement by @SulkBash and the proof credited in NOTICE.
+J. van de Lune and H. J. J. te Riele conjectured the first result in 2005 (Conjecture 1, first form).
+The original edition is https://github.com/muhuuh/power-sum-ratios-lean version 1.1.0 (Lean 4.33.1).
+The pointwise positivity of the second derivative is outside these statements.
+-/
+
+@[expose] public section
+
+namespace OMA.S_mo_107534
+
+/-- $\sigma_n(x) = 1^x + 2^x + \cdots + n^x$. -/
+noncomputable def powerSum (n : ℕ) (x : ℝ) : ℝ := ∑ k ∈ Finset.Icc 1 n, (k : ℝ) ^ x
+
+end OMA.S_mo_107534
 
 -- Problem: mo-107534, log-convexity of Q_n(x) = σ_{n+1}(x)/σ_n(x) on ℝ for every n ≥ 2 (MathOverflow 107534)
 -- Upstream: formal-conjectures statements/mo-107534.lean (declaration OMA.S_mo_107534.main)
@@ -9518,5 +9537,8 @@ theorem fnf_all (n : ℕ) (hn : 2 ≤ n) (x : ℝ) : 0 ≤ WCM107534W.Fnf n x :=
 
 end WCP107534Final
 
-theorem OMA.solution : type_of% @OMA.S_mo_107534.main :=
+theorem OMA.solution :
+    ∀ n : ℕ, 2 ≤ n →
+      ConvexOn ℝ Set.univ (fun x : ℝ =>
+        Real.log (OMA.S_mo_107534.powerSum (n + 1) x / OMA.S_mo_107534.powerSum n x)) :=
   WCM107534W.main_of_Fnf WCP107534Final.fnf_all

@@ -1,5 +1,7 @@
 # Strict log-convexity of ratios of consecutive power sums
 
+**Lean 4.37.1 verification branch.** Compare the [four statements](lean/Statement.lean) with the proofs in [Strict.lean](lean/Strict.lean) and [Second.lean](lean/Second.lean) using [Comparator](VERIFY.md). The text and line links below follow the [published Lean 4.33.1 edition](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/README.md).
+
 [Homepage and animation](README.md) · [Illustrated guide](ONE_PAGER.md) · [Proof at a glance](#proof-at-a-glance) · [Two recursions](#two-recursions-in-the-number-of-terms) · [Every exponent](#covering-every-exponent) · [Map of the Lean proof](#layout-of-prooflean) · [Verification](VERIFY.md) · [History](HISTORY.md) · [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538)
 
 Let $\sigma_n(x)=1^x+2^x+\cdots+n^x$. **For every integer $n\ge2$, the function $x\mapsto\log\bigl(\sigma_{n+1}(x)/\sigma_n(x)\bigr)$ is strictly convex on $\mathbb R$.** This is the first form of Conjecture 1 in the [2005 report](https://ir.cwi.nl/pub/10943) of van de Lune and te Riele. The non-strict statement answers [MathOverflow 107534](https://mathoverflow.net/questions/107534/is-q-nx-sigma-n1x-sigma-nx-logarithmically-convex-on-mathbfr).
@@ -18,7 +20,7 @@ This page contains the full argument. The [homepage](README.md) explains the res
 
 ## Statement
 
-Write $Q_n(x)=\sigma_{n+1}(x)/\sigma_n(x)$ and $F_n(x)=\log Q_n(x)$. Both power sums are positive, so $F_n$ is defined on all of $\mathbb R$. The Lean target is convexity of $F_n$. [Statement](lean/Statement.lean#L45) · [Positivity of the sums](lean/Proof.lean#L1298) · [Checked theorem](lean/Proof.lean#L9521)
+Write $Q_n(x)=\sigma_{n+1}(x)/\sigma_n(x)$ and $F_n(x)=\log Q_n(x)$. Both power sums are positive, so $F_n$ is defined on all of $\mathbb R$. The Lean target is convexity of $F_n$. [Statement](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Statement.lean#L45) · [Positivity of the sums](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1298) · [Checked theorem](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9521)
 
 ```lean
 theorem main :
@@ -38,11 +40,11 @@ Our proof is new in three ways.
 
 ## Proof at a glance
 
-1. **Variance identity.** $F_n''(x)$ is the gain in weighted variance when point number $n+1$ is added. Its sign is the sign of one numerator $D=(1+2S)A^2-S(1+S)B$, called `Fnf` in Lean. [`Fnf`](lean/Proof.lean#L1269) · [`var_mono`](lean/Proof.lean#L1303) · [`main_of_Fnf`](lean/Proof.lean#L1357)
-2. **Small cases.** For $n=2,3$, explicit inequalities in $2^x,3^x,4^x$ hold for every real $x$. [`D3_sum`](lean/Proof.lean#L2064) · [`D4_sum`](lean/Proof.lean#L2077)
-3. **Recursions.** At a fixed $x$, if $E_M$ holds for every $M$ with $5\le M\le N+1$, then log-convexity holds for every list of up to $N+1$ terms. [`C_step`](lean/Proof.lean#L1434) · [`LD_step`](lean/Proof.lean#L1495) · [`C_all'`](lean/Proof.lean#L1609) · [`G_all_of_E`](lean/Proof.lean#L2246)
-4. **Six exponent ranges.** For $n\ge4$, each range of $x$ gets its own estimate, either directly for $D$ or for $E_N$. [Final case split](lean/Proof.lean#L9505)
-5. **Certificates.** In the tightest regions, polynomial sign conditions are verified by computation in the kernel and transferred back by proved soundness lemmas. [`dec_sound`](lean/Proof.lean#L6842) · [`chk_sound`](lean/Proof.lean#L8240)
+1. **Variance identity.** $F_n''(x)$ is the gain in weighted variance when point number $n+1$ is added. Its sign is the sign of one numerator $D=(1+2S)A^2-S(1+S)B$, called `Fnf` in Lean. [`Fnf`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1269) · [`var_mono`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1303) · [`main_of_Fnf`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1357)
+2. **Small cases.** For $n=2,3$, explicit inequalities in $2^x,3^x,4^x$ hold for every real $x$. [`D3_sum`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2064) · [`D4_sum`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2077)
+3. **Recursions.** At a fixed $x$, if $E_M$ holds for every $M$ with $5\le M\le N+1$, then log-convexity holds for every list of up to $N+1$ terms. [`C_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1434) · [`LD_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1495) · [`C_all'`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1609) · [`G_all_of_E`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2246)
+4. **Six exponent ranges.** For $n\ge4$, each range of $x$ gets its own estimate, either directly for $D$ or for $E_N$. [Final case split](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9505)
+5. **Certificates.** In the tightest regions, polynomial sign conditions are verified by computation in the kernel and transferred back by proved soundness lemmas. [`dec_sound`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6842) · [`chk_sound`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L8240)
 
 ## The variance identity
 
@@ -75,7 +77,7 @@ $$
 G_N=(\sigma_N+\sigma_{N-1})\tau_N^2-\sigma_{N-1}\sigma_N\rho_N=(n+1)^{3x}\cdot\texttt{Fnf}\ n\ x .
 $$
 
-[`G`](lean/Proof.lean#L1393) · [`G_eq_Fnf`](lean/Proof.lean#L1573)
+[`G`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1393) · [`G_eq_Fnf`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1573)
 
 **First recursion.** Since $\tau_{j+1}=\tau_j+\sigma_j\log\frac{j+1}{j}$ and similarly for $\rho$, one has the exact identity
 
@@ -83,7 +85,7 @@ $$
 \sigma_{N-1}G_{N+1}=\sigma_N\bigl(\sigma_{N-1}\tau_{N+1}^2-\sigma_{N+1}\tau_N^2\bigr)+\sigma_{N+1}G_N .
 $$
 
-So $G_N\ge0$ and $D_N:\ \sigma_{N+1}\tau_N^2\le\sigma_{N-1}\tau_{N+1}^2$ give $G_{N+1}\ge0$. [`C_step`](lean/Proof.lean#L1434)
+So $G_N\ge0$ and $D_N:\ \sigma_{N+1}\tau_N^2\le\sigma_{N-1}\tau_{N+1}^2$ give $G_{N+1}\ge0$. [`C_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1434)
 
 **Second recursion.** $D_N$ follows from the linear form $L_N:\ \tau_N\le\sqrt{\sigma_{N-1}/\sigma_{N+1}}\cdot\tau_{N+1}$. Substituting the recursion for $\tau$ shows that $L_j$ passes to $L_{j+1}$ whenever
 
@@ -91,39 +93,39 @@ $$
 \mathrm{Econd}(j):\quad \log\tfrac{j+1}{j}\ \sigma_j\Bigl(1-\sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\Bigr)\ \le\ \log\tfrac{j+2}{j+1}\ \sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\ \sigma_{j+1}\Bigl(1-\sqrt{\tfrac{\sigma_{j-1}}{\sigma_{j+1}}}\Bigr).
 $$
 
-[`Econd`](lean/Proof.lean#L1460) · [`LD_step`](lean/Proof.lean#L1495)
+[`Econd`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1460) · [`LD_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1495)
 
-**Indexing.** We follow the file and write $E_N$ for $\mathrm{Econd}(N-2)$, the inequality among $\sigma_{N-3},\ldots,\sigma_N$. The step from $N$ to $N+1$ terms uses $L_N$, which in turn needs $E_M$ for every $M\le N+1$. The chain starts from the explicit cases $n=2,3$ (`D3_sum`, `D4_sum`). So at a fixed $x$, the inequalities $E_N$ for all $N\ge5$ give log-convexity for every $n$. Alternatively, one can use $E_N$ up to some $N_0(x)$ and prove $G_N\ge0$ directly above it. [`C_all'`](lean/Proof.lean#L1609) · [`G_all_of_E`](lean/Proof.lean#L2246)
+**Indexing.** We follow the file and write $E_N$ for $\mathrm{Econd}(N-2)$, the inequality among $\sigma_{N-3},\ldots,\sigma_N$. The step from $N$ to $N+1$ terms uses $L_N$, which in turn needs $E_M$ for every $M\le N+1$. The chain starts from the explicit cases $n=2,3$ (`D3_sum`, `D4_sum`). So at a fixed $x$, the inequalities $E_N$ for all $N\ge5$ give log-convexity for every $n$. Alternatively, one can use $E_N$ up to some $N_0(x)$ and prove $G_N\ge0$ directly above it. [`C_all'`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1609) · [`G_all_of_E`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2246)
 
-**Why $E_N$ is easier to certify.** It involves only four power sums and no logarithmic weights. Normalize by $N^x$ and write $S=\sigma_{N-1}/N^x$, whose two largest terms are $a_1=(1-1/N)^x$ and $a_2=(1-2/N)^x$. With $a_1,a_2$ kept exact, $E_N$ is monotone in $S$, so an upper bound on $S$ is all that is needed. Rationalizing the square roots turns it into a polynomial sign condition, together with a side condition (`hF3`) that holds with room to spare. [`Gam`](lean/Proof.lean#L3152) · [`Pol`](lean/Proof.lean#L3154) · [`gen_of_pol`](lean/Proof.lean#L3312) · [`hU_of_Gam_Su`](lean/Proof.lean#L3254)
+**Why $E_N$ is easier to certify.** It involves only four power sums and no logarithmic weights. Normalize by $N^x$ and write $S=\sigma_{N-1}/N^x$, whose two largest terms are $a_1=(1-1/N)^x$ and $a_2=(1-2/N)^x$. With $a_1,a_2$ kept exact, $E_N$ is monotone in $S$, so an upper bound on $S$ is all that is needed. Rationalizing the square roots turns it into a polynomial sign condition, together with a side condition (`hF3`) that holds with room to spare. [`Gam`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3152) · [`Pol`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3154) · [`gen_of_pol`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3312) · [`hU_of_Gam_Su`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3254)
 
 **Why the $E$-route starts at $x=3$.** The upper bounds on $S$ used here come from Euler–Maclaurin-type estimates that are stated for $x\ge3$ (`S_em2`, `S_ems2`). Below that, the proof bounds $D$ directly. For $x\le0$ that is also the easier route, because $D$ has a large relative margin there (see [Where the difficulty lies](#where-the-difficulty-lies)).
 
 ## Covering every exponent
 
-The final assembly treats $n=2,3$ with `D3_sum` and `D4_sum` in every range. For $n\ge4$ it splits the exponents as follows, and each boundary point belongs to both adjacent ranges. [Final case split](lean/Proof.lean#L9505)
+The final assembly treats $n=2,3$ with `D3_sum` and `D4_sum` in every range. For $n\ge4$ it splits the exponents as follows, and each boundary point belongs to both adjacent ranges. [Final case split](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9505)
 
 | Exponent range | Mathematical argument | Lean |
 |---|---|---|
-| $x\le-1$ | Direct bound on $D$ from a harmonic-sum estimate at $x=-1$. See the [worked case](#worked-case-negative-exponents). | [`fnf_neg`](lean/Proof.lean#L3030), [`G_neg`](lean/Proof.lean#L3104) |
-| $-1\le x\le0$ | Where $(x+1)\log(n+1)\ge1$, direct bounds on $S,A,B$. Next to $-1$, with $L=\log(n+1)$, the inequality $B\le\kappa LA$ is carried over from $x=-1$, with $\kappa$ fixed by its value there (`K1_transfer`). This reduces the strip to one inequality at $x_1=-1+1/L$, which is proved with trapezoid and midpoint bounds and a degree-8 polynomial certificate in $1/L$. | [`stripBand`](lean/Proof.lean#L3569), [`F_of_K`](lean/Proof.lean#L3814), [`endpoint`](lean/Proof.lean#L4676), [`fnf_band`](lean/Proof.lean#L9468) |
-| $0\le x\le2$ | Direct bounds on $S,A,B$ from Euler–Maclaurin-type comparisons of the sums with integrals, in two strips | [`strip01`](lean/Proof.lean#L513), [`stripF12`](lean/Proof.lean#L1030), [`fnf_02`](lean/Proof.lean#L2094) |
-| $2\le x\le3$ | The same method on one more strip | [`strip23`](lean/Proof.lean#L4189), [`slot_23`](lean/Proof.lean#L9426) |
-| $3\le x\le10$ | $E_N$ for $5\le N\le22$, from the shifted Euler–Maclaurin bound on $S$ with interval certificates. Direct strips for $N\ge23$. | [`region_a`](lean/Proof.lean#L6307), [`stripI`](lean/Proof.lean#L5440), [`stripII`](lean/Proof.lean#L5314), [`G_s3`](lean/Proof.lean#L9488) |
-| $x\ge10$ | $E_N$ for every $N\ge5$, in four sub-regimes (below) | [`econd_geX`](lean/Proof.lean#L9477) |
+| $x\le-1$ | Direct bound on $D$ from a harmonic-sum estimate at $x=-1$. See the [worked case](#worked-case-negative-exponents). | [`fnf_neg`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3030), [`G_neg`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3104) |
+| $-1\le x\le0$ | Where $(x+1)\log(n+1)\ge1$, direct bounds on $S,A,B$. Next to $-1$, with $L=\log(n+1)$, the inequality $B\le\kappa LA$ is carried over from $x=-1$, with $\kappa$ fixed by its value there (`K1_transfer`). This reduces the strip to one inequality at $x_1=-1+1/L$, which is proved with trapezoid and midpoint bounds and a degree-8 polynomial certificate in $1/L$. | [`stripBand`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3569), [`F_of_K`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3814), [`endpoint`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L4676), [`fnf_band`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9468) |
+| $0\le x\le2$ | Direct bounds on $S,A,B$ from Euler–Maclaurin-type comparisons of the sums with integrals, in two strips | [`strip01`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L513), [`stripF12`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1030), [`fnf_02`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2094) |
+| $2\le x\le3$ | The same method on one more strip | [`strip23`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L4189), [`slot_23`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9426) |
+| $3\le x\le10$ | $E_N$ for $5\le N\le22$, from the shifted Euler–Maclaurin bound on $S$ with interval certificates. Direct strips for $N\ge23$. | [`region_a`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6307), [`stripI`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L5440), [`stripII`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L5314), [`G_s3`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9488) |
+| $x\ge10$ | $E_N$ for every $N\ge5$, in four sub-regimes (below) | [`econd_geX`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9477) |
 
 For $x\ge10$, the sub-regimes depend on $N$ and $\theta=x/N$:
 
 | Sub-regime | Upper bound on $S$ | Lean |
 |---|---|---|
-| $x\ge3N$ | The top terms dominate, and the rest is bounded by a geometric series. | [`econd_chi`](lean/Proof.lean#L2799) |
-| $N\le22$ | Shifted Euler–Maclaurin bound $S\le a_1+a_2+a_2\bigl(\tfrac{N-2}{x+1}-\tfrac12+\tfrac{x}{12(N-2)}\bigr)$, with interval certificates for each $N$ | [`S_ems2`](lean/Proof.lean#L3119), [`region_a`](lean/Proof.lean#L6307) |
-| $N\ge23$, $x^3\le40N^2$ | The same bound, with cell certificates in packed integer arithmetic | [`region_b`](lean/Proof.lean#L7812), [`cell_econd`](lean/Proof.lean#L7569) |
-| $N\ge23$, $x^3\ge40N^2$ | A Gaussian-corrected geometric bound on the terms below the top two, $(1-j/N)^x\le a_1^j(1-v+v^2/2)$ with $v$ cubic in $j$, with dyadic box certificates | [`S_ug`](lean/Proof.lean#L7976), [`econd_box`](lean/Proof.lean#L9081), [`slot_main`](lean/Proof.lean#L9281) |
+| $x\ge3N$ | The top terms dominate, and the rest is bounded by a geometric series. | [`econd_chi`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2799) |
+| $N\le22$ | Shifted Euler–Maclaurin bound $S\le a_1+a_2+a_2\bigl(\tfrac{N-2}{x+1}-\tfrac12+\tfrac{x}{12(N-2)}\bigr)$, with interval certificates for each $N$ | [`S_ems2`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3119), [`region_a`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6307) |
+| $N\ge23$, $x^3\le40N^2$ | The same bound, with cell certificates in packed integer arithmetic | [`region_b`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L7812), [`cell_econd`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L7569) |
+| $N\ge23$, $x^3\ge40N^2$ | A Gaussian-corrected geometric bound on the terms below the top two, $(1-j/N)^x\le a_1^j(1-v+v^2/2)$ with $v$ cubic in $j$, with dyadic box certificates | [`S_ug`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L7976), [`econd_box`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9081), [`slot_main`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9281) |
 
 ## Worked case: negative exponents
 
-This is the easiest region, and it fits on a page. Put $N=n+1$, $L=\log N$, and $c=L(2N-1)/(4N)$, and let $n\ge4$ and $x\le-1$. Let $\ell(x)=\sum_{k=1}^n k^x\log(k)/\sigma_n(x)$ be the weighted mean of $\log k$. Its derivative is the variance of $\log k$, so $\ell$ is nondecreasing. At $x=-1$ the harmonic-sum estimate `base_neg` gives $\ell(-1)\le c$. Thus $\ell(x)\le c$, and the weighted gap sum satisfies $A=S(L-\ell(x))\ge S(L-c)$. The Lean proof reaches the same bound differently: it compares each term with its value at $x=-1$ (`pointwise`) and then applies `base_neg`. [Harmonic-sum estimate](lean/Proof.lean#L2963) · [Termwise comparison](lean/Proof.lean#L2855) · [Negative-exponent branch](lean/Proof.lean#L3030)
+This is the easiest region, and it fits on a page. Put $N=n+1$, $L=\log N$, and $c=L(2N-1)/(4N)$, and let $n\ge4$ and $x\le-1$. Let $\ell(x)=\sum_{k=1}^n k^x\log(k)/\sigma_n(x)$ be the weighted mean of $\log k$. Its derivative is the variance of $\log k$, so $\ell$ is nondecreasing. At $x=-1$ the harmonic-sum estimate `base_neg` gives $\ell(-1)\le c$. Thus $\ell(x)\le c$, and the weighted gap sum satisfies $A=S(L-\ell(x))\ge S(L-c)$. The Lean proof reaches the same bound differently: it compares each term with its value at $x=-1$ (`pointwise`) and then applies `base_neg`. [Harmonic-sum estimate](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2963) · [Termwise comparison](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2855) · [Negative-exponent branch](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3030)
 
 Every gap lies in $[0,L]$, so $B\le LA$. The $k=1$ weight is $N^{-x}\ge N$, which gives $S\ge N$. For the numerator $D=(1+2S)A^2-S(1+S)B$, these two bounds give
 
@@ -135,7 +137,7 @@ D &\ge A\bigl((1+2S)A-LS(1+S)\bigr) \\
 \end{aligned}
 $$
 
-The Lean proof needs only $D\ge0$. The same estimates give a positive margin, so $F_n''(x)>0$ for $n\ge4$ and $x\le-1$. This last step is a pen-and-paper deduction from the Lean estimates and is not formalized. [Algebraic core](lean/Proof.lean#L3017) · [Lower bound on the sum](lean/Proof.lean#L3047)
+The Lean proof needs only $D\ge0$. The same estimates give a positive margin, so $F_n''(x)>0$ for $n\ge4$ and $x\le-1$. This last step is a pen-and-paper deduction from the Lean estimates and is not formalized. [Algebraic core](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3017) · [Lower bound on the sum](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3047)
 
 ## Where the difficulty lies
 
@@ -149,13 +151,13 @@ So the bounds on $S$ must be exact to second order, and at moderate $N$ to third
 
 ## Certificates
 
-In several regions, explicit bounds on the power sums reduce the target to polynomial sign conditions on boxes in two or three variables. The checkers encode integer coefficients by Kronecker substitution, evaluate the packed values exactly, and decode them. Proved soundness lemmas turn a successful check into nonnegativity of the real polynomial on the box. The computations run in Lean's kernel (191 uses of `decide +kernel`), so no external solver is trusted. [Packed-coefficient soundness](lean/Proof.lean#L6842) · [Dyadic box soundness](lean/Proof.lean#L8240) · [Example certificate](lean/Proof.lean#L9244)
+In several regions, explicit bounds on the power sums reduce the target to polynomial sign conditions on boxes in two or three variables. The checkers encode integer coefficients by Kronecker substitution, evaluate the packed values exactly, and decode them. Proved soundness lemmas turn a successful check into nonnegativity of the real polynomial on the box. The computations run in Lean's kernel (191 uses of `decide +kernel`), so no external solver is trusted. [Packed-coefficient soundness](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6842) · [Dyadic box soundness](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L8240) · [Example certificate](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9244)
 
 ## Scope relative to the 2005 conjecture
 
 The 2005 CWI report states Conjecture 1 in six forms, (A)–(F), and calls them "(obviously) equivalent". Form (A) asks for strict log-convexity of $Q_n$. Form (C) asks for $Q_nQ_n''>(Q_n')^2$, that is $F_n''(x)>0$ at every real $x$. These are not literally equivalent: a strictly convex function can have isolated points of zero curvature. [CWI report, Section 1](https://ir.cwi.nl/pub/10943/10943D.pdf)
 
-- **Form (A)** is checked by Lean. [`strict_log_convexity`](lean/Strict.lean#L269) derives it from the main theorem by the argument below.
+- **Form (A)** is checked by Lean. [`strict_log_convexity`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L269) derives it from the main theorem by the argument below.
 - **The pointwise form** is proved only in part. The worked case gives $F_n''(x)>0$ for $n\ge4$ and $x\le-1$. The report records the case $x=0$. The remaining cases are open.
 
 **Strictness.** For $n\ge 2$, $F_n$ is real analytic, because each power sum is a positive finite sum of exponentials. If a convex function equals a chord at an interior point, it is affine on that interval, and real analyticity would then make $F_n$ affine on the whole line. But $F_n(x)\to 0$ as $x\to-\infty$, while $F_n(0)=\log((n+1)/n)>0$. So $F_n$ is strictly convex. Analyticity also shows that any zeros of $F_n''$ are isolated. For $n=1$, the same conclusion follows directly from
@@ -171,15 +173,15 @@ The Lean theorem reads:
   StrictConvexOn ℝ Set.univ (fun x : ℝ => Real.log (powerSum (n + 1) x / powerSum n x))
 ```
 
-The two steps of the argument are [a convex analytic function is affine or strictly convex](lean/Strict.lean#L50) and [the function is not affine](lean/Strict.lean#L129). The case $n=1$ is [proved separately](lean/Strict.lean#L213).
+The two steps of the argument are [a convex analytic function is affine or strictly convex](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L50) and [the function is not affine](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L129). The case $n=1$ is [proved separately](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L213).
 
 ## Consequences
 
 Each item says which part Lean checks. The rest is a pen-and-paper deduction from the strict theorem.
 
 - **Normalized ratio (pen-and-paper).** Van de Lune and te Riele give an earlier proof that $h_n(x)=Q_n(x)(n/(n+1))^x$ is strictly decreasing. Log-convexity gives another deduction. The function $\log h_n(x)=F_n(x)-x\log((n+1)/n)$ is strictly convex. Dividing each power sum by its largest summand shows that $h_n(x)\to 1$ as $x\to+\infty$. If a secant slope of $\log h_n$ on some interval $[a,b]$ were nonnegative, strict convexity would make every secant slope to the right of $b$ at least some $\delta>0$. Then $\log h_n(x)\to+\infty$, which contradicts the finite limit. So $\log h_n$ is strictly decreasing.
-- **Alzer–Jagers monotonicity (checked by Lean for nonzero exponents).** Alzer and Jagers asked whether the ratio of the power means of $1,\ldots,n+1$ and $1,\ldots,n$ increases with the exponent. The 2005 report identifies this as a consequence of log-convexity and sketches the case $x>0$. For $x\ne0$, the logarithm of this ratio, $[nQ_n(x)/(n+1)]^{1/x}$, is $(F_n(x)-F_n(0))/x=\int_0^1 F_n'(tx) dt$. A differentiable strictly convex function has a strictly increasing derivative, so the integrand strictly increases with $x$ for every $t>0$. The integral form also gives the continuous extension at zero, where the logarithm takes the value $F_n'(0)$. Thus the ratio of power means strictly increases on all of $\mathbb R$. The non-strict version needs only the Lean theorem, because the slopes $(F_n(x)-F_n(0))/x$ of a convex function never decrease. **What was known:** Bennett and, by a different argument, Gao proved the case $x\le1$ in 2007. The new range is $x>1$. [Lean statement](lean/Strict.lean#L282) · [Prior work](#prior-and-related-work) · [Figure for three lists](figures/power-means.png)
-- **Bennett's question on meaningful sequences (Gao's form checked by Lean).** Gao notes that the question is equivalent to $P_n(r)$ decreasing for $r>1$, where $P_n(r)$ is the reciprocal of the ratio above. Lean checks that it strictly decreases there, for every $n\ge1$. [Lean theorem](lean/Strict.lean#L295). The equivalence is not in our Lean files. The same conclusion can be reached directly from Bennett's definition, by hand. For a positive sequence $a$ with averages $C_n=\frac1n\sum_{r\le n}a_r$, put $\alpha_n(p)=\frac1n\sum_{r\le n}(a_r/C_n)^p$. Call $a$ *power meaningful* if, as $n$ grows, $\alpha_n(p)$ never decreases for real $p\notin[0,1]$ and never increases for $0<p<1$. Bennett asked in 2007 whether $(n^s)$ has this property for every $s>1$. It does, for every real $s$. Put $g(x)=F_n(x)-F_n(0)$, the logarithm of $\frac{\sigma_{n+1}(x)}{n+1}\big/\frac{\sigma_n(x)}{n}$. For $a_r=r^s$ one gets $\log(\alpha_{n+1}(p)/\alpha_n(p))=g(ps)-p\cdot g(s)$. Since $g$ is convex and $g(0)=0$, the right-hand side is at least $0$ for $p>1$ and at most $0$ for $0<p<1$. For $p<0$, the point $0$ equals $\frac{1}{1-p}\cdot ps+\frac{-p}{1-p}\cdot s$, so convexity gives $0\le g(ps)-p\cdot g(s)$ again. This uses the Lean theorem for $n\ge2$ and the elementary convexity of $F_1(x)=\log(1+2^x)$ for $n=1$.
+- **Alzer–Jagers monotonicity (checked by Lean for nonzero exponents).** Alzer and Jagers asked whether the ratio of the power means of $1,\ldots,n+1$ and $1,\ldots,n$ increases with the exponent. The 2005 report identifies this as a consequence of log-convexity and sketches the case $x>0$. For $x\ne0$, the logarithm of this ratio, $[nQ_n(x)/(n+1)]^{1/x}$, is $(F_n(x)-F_n(0))/x=\int_0^1 F_n'(tx) dt$. A differentiable strictly convex function has a strictly increasing derivative, so the integrand strictly increases with $x$ for every $t>0$. The integral form also gives the continuous extension at zero, where the logarithm takes the value $F_n'(0)$. Thus the ratio of power means strictly increases on all of $\mathbb R$. The non-strict version needs only the Lean theorem, because the slopes $(F_n(x)-F_n(0))/x$ of a convex function never decrease. **What was known:** Bennett and, by a different argument, Gao proved the case $x\le1$ in 2007. The new range is $x>1$. [Lean statement](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L282) · [Prior work](#prior-and-related-work) · [Figure for three lists](figures/power-means.png)
+- **Bennett's question on meaningful sequences (Gao's form checked by Lean).** Gao notes that the question is equivalent to $P_n(r)$ decreasing for $r>1$, where $P_n(r)$ is the reciprocal of the ratio above. Lean checks that it strictly decreases there, for every $n\ge1$. [Lean theorem](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L295). The equivalence is not in our Lean files. The same conclusion can be reached directly from Bennett's definition, by hand. For a positive sequence $a$ with averages $C_n=\frac1n\sum_{r\le n}a_r$, put $\alpha_n(p)=\frac1n\sum_{r\le n}(a_r/C_n)^p$. Call $a$ *power meaningful* if, as $n$ grows, $\alpha_n(p)$ never decreases for real $p\notin[0,1]$ and never increases for $0<p<1$. Bennett asked in 2007 whether $(n^s)$ has this property for every $s>1$. It does, for every real $s$. Put $g(x)=F_n(x)-F_n(0)$, the logarithm of $\frac{\sigma_{n+1}(x)}{n+1}\big/\frac{\sigma_n(x)}{n}$. For $a_r=r^s$ one gets $\log(\alpha_{n+1}(p)/\alpha_n(p))=g(ps)-p\cdot g(s)$. Since $g$ is convex and $g(0)=0$, the right-hand side is at least $0$ for $p>1$ and at most $0$ for $0<p<1$. For $p<0$, the point $0$ equals $\frac{1}{1-p}\cdot ps+\frac{-p}{1-p}\cdot s$, so convexity gives $0\le g(ps)-p\cdot g(s)$ again. This uses the Lean theorem for $n\ge2$ and the elementary convexity of $F_1(x)=\log(1+2^x)$ for $n=1$.
 
 ## The second conjecture is false
 
@@ -189,7 +191,7 @@ $$
 R_n(x)=\frac{\sigma_{n+1}(x)^2}{\sigma_n(x)\sigma_{n+2}(x)}=\frac{Q_n(x)}{Q_{n+1}(x)}
 $$
 
-is log-convex on $\mathbb R$. **This fails for every $n\ge1$, and Lean has checked it.** [Lean theorem](lean/Second.lean#L72) · [CWI report, Part II](https://ir.cwi.nl/pub/10943/10943D.pdf)
+is log-convex on $\mathbb R$. **This fails for every $n\ge1$, and Lean has checked it.** [Lean theorem](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean#L72) · [CWI report, Part II](https://ir.cwi.nl/pub/10943/10943D.pdf)
 
 **Proof.** Divide each sum by its largest term and write $\sigma_m(x)=m^x(1+t_m(x))$ with $t_m(x)=\sum_{k<m}(k/m)^x$. Then
 
@@ -199,7 +201,7 @@ $$
 
 As $x\to+\infty$, every $t_m(x)$ tends to $0$, so $g(x)\to0$.
 
-First, if $R_n$ were log-convex, then $g\ge0$. In that case $g$ would be convex, because it differs from $\log R_n$ by a linear function. A convex function with a finite limit at $+\infty$ never increases, so it stays at or above that limit. [Lean lemma](lean/Second.lean#L19)
+First, if $R_n$ were log-convex, then $g\ge0$. In that case $g$ would be convex, because it differs from $\log R_n$ by a linear function. A convex function with a finite limit at $+\infty$ never increases, so it stays at or above that limit. [Lean lemma](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean#L19)
 
 Second, $g(x)<0$ for all large $x$. We have $t_n\ge0$ and $t_{n+1}(x)\le n\bigl(\tfrac{n}{n+1}\bigr)^x$. For $x\ge0$, the last term of $t_{n+2}$ gives $\log(1+t_{n+2}(x))\ge\tfrac12\bigl(\tfrac{n+1}{n+2}\bigr)^x$. Therefore
 
@@ -215,16 +217,16 @@ Since $\frac{n+1}{n+2}>\frac{n}{n+1}$, the second term wins as soon as $x$ is la
 
 ## Open questions
 
-- **Pointwise strict curvature.** Can one prove $v<(1-p)\mu^2$ for every $n\ge2$ and real $x$? The worked case gives a positive margin for $n\ge4$ and $x\le-1$. For the other ranges, start from the bound that each branch actually returns. A strict polynomial sign result has to survive the transfer back to the variance inequality. The packed-coefficient checker already has a strict mode. [Strict option in the certificate checker](lean/Proof.lean#L6842) · [Final case split](lean/Proof.lean#L9505)
+- **Pointwise strict curvature.** Can one prove $v<(1-p)\mu^2$ for every $n\ge2$ and real $x$? The worked case gives a positive margin for $n\ge4$ and $x\le-1$. For the other ranges, start from the bound that each branch actually returns. A strict polynomial sign result has to survive the transfer back to the variance inequality. The packed-coefficient checker already has a strict mode. [Strict option in the certificate checker](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6842) · [Final case split](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9505)
 - **Longer comparisons.** For odd $m\ge3$, the general pattern in Section 6 of Part II of the [2005 report](https://ir.cwi.nl/pub/10943/10943D.pdf) is not excluded by the argument [above](#the-second-conjecture-is-false). The report found exceptions for small $n$ from $m=5$ on.
 - **A shorter proof.** The certificates cover regions where the margin is of order $\nu\theta^2$. An asymptotic argument with explicit constants, valid for $N$ above some modest bound, would replace most of lines 5514–9322 with a finite check.
 
 ## Reusable pieces
 
-- **Variance reduction for log-ratios of exponential sums:** [`var_mono`](lean/Proof.lean#L1303), [`main_of_Fnf`](lean/Proof.lean#L1357)
-- **The induction on the number of terms:** [`C_step`](lean/Proof.lean#L1434), [`LD_step`](lean/Proof.lean#L1495), [`C_all'`](lean/Proof.lean#L1609)
-- **Kernel-checked polynomial nonnegativity:** on $[0,1]^2$ with Kronecker packing and an optional strict mode, [`dec_sound`](lean/Proof.lean#L6842); on dyadic boxes, [`chk_sound`](lean/Proof.lean#L8240)
-- **Upper bounds for $\sum_{k\le n}k^x$:** [`S_em2`](lean/Proof.lean#L2287), [`S_ems2`](lean/Proof.lean#L3119), [`S_ug`](lean/Proof.lean#L7976), and the elementary bound $e^{-v}\le1-v+v^2/2$ ([`exp_neg_le`](lean/Proof.lean#L7904))
+- **Variance reduction for log-ratios of exponential sums:** [`var_mono`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1303), [`main_of_Fnf`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1357)
+- **The induction on the number of terms:** [`C_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1434), [`LD_step`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1495), [`C_all'`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1609)
+- **Kernel-checked polynomial nonnegativity:** on $[0,1]^2$ with Kronecker packing and an optional strict mode, [`dec_sound`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L6842); on dyadic boxes, [`chk_sound`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L8240)
+- **Upper bounds for $\sum_{k\le n}k^x$:** [`S_em2`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2287), [`S_ems2`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L3119), [`S_ug`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L7976), and the elementary bound $e^{-v}\le1-v+v^2/2$ ([`exp_neg_le`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L7904))
 
 The certificate data formats are not documented, the namespaces have generated names (such as `WCP107534H10b`), and the scripts that generated the certificates are not included. Soundness does not depend on the scripts, but adapting a certificate to a new inequality will take some reading.
 
@@ -249,7 +251,7 @@ The three $E_N$ rows (lines 5514–9322, about 3,800 lines, 40% of the file) cov
 
 **Stale comments.** Some comments are left over from the assembly. Rely on the declarations and the axiom report instead.
 
-- The heading "OPEN SLOTS (the only unproved steps of this draft)" at [line 9422](lean/Proof.lean#L9422), and "the four open slots" at line 9325, refer to an earlier draft. All six slots are filled by `WCP107534Fill` lemmas earlier in the file, and the axiom report confirms that no unproved step remains.
+- The heading "OPEN SLOTS (the only unproved steps of this draft)" at [line 9422](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9422), and "the four open slots" at line 9325, refer to an earlier draft. All six slots are filled by `WCP107534Fill` lemmas earlier in the file, and the axiom report confirms that no unproved step remains.
 - The header at lines 11–12 says the $E$-route goes through `econd_of_Pol`. That lemma is unused; the proof uses `gen_of_pol` and `hU_of_Gam_Su` instead.
 - The `slot_23` docstring says it is filled through `fnf_of_E`. It is filled by `strip23`.
 - The `slot_K` docstring cites `fnfK_of_endpoint`, which is also unused; the fill uses `fnfK_adapt`.

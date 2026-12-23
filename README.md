@@ -1,5 +1,11 @@
 # Van de Lune–te Riele conjecture · How one more number lifts an average
 
+> **Palomar verification branch · Lean 4.37.1**
+>
+> Keep `palomar-107534` separate. **Do not merge it into `main`.** The [published Lean 4.33.1 edition](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/README.md) preserves the original proof and its verification environment. This branch lets [Comparator](VERIFY.md) check the [four statements](lean/Statement.lean) against the proofs in [Strict.lean](lean/Strict.lean) and [Second.lean](lean/Second.lean) on a newer Lean version.
+
+The links to Lean lines, the badge and the Zenodo citation below refer to the published edition.
+
 [![Lean check](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
 
 In 2005, Jan van de Lune and Herman te Riele conjectured a pattern in sums of powers. **It is now proved for every list 1, 2, …, n and every real exponent, and the proof assistant Lean has checked the proof.**
@@ -69,7 +75,7 @@ theorem strict_log_convexity : ∀ n : ℕ, 2 ≤ n →
     StrictConvexOn ℝ Set.univ (fun x : ℝ => Real.log (powerSum (n + 1) x / powerSum n x))
 ```
 
-Here `powerSum n x` is $1^x+2^x+\cdots+n^x$. [Definition](lean/Statement.lean#L41) · [Lean theorem](lean/Strict.lean#L269) · [Which form of the conjecture this is](PROOF.md#scope-relative-to-the-2005-conjecture)
+Here `powerSum n x` is $1^x+2^x+\cdots+n^x$. [Definition](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Statement.lean#L41) · [Lean theorem](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L269) · [Which form of the conjecture this is](PROOF.md#scope-relative-to-the-2005-conjecture)
 
 ## Why it is hard
 
@@ -121,17 +127,17 @@ $$
 R_1(7)^2=\Bigl(\frac{129^2}{2316}\Bigr)^2\approx51.63,\qquad R_1(6)\cdot R_1(8)=\frac{65^2}{794}\cdot\frac{257^2}{6818}\approx51.55.
 $$
 
-[Short proof for all lists](PROOF.md#the-second-conjecture-is-false) · [Lean theorem](lean/Second.lean#L72)
+[Short proof for all lists](PROOF.md#the-second-conjecture-is-false) · [Lean theorem](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean#L72)
 
 ## What Lean checked
 
 | Result | Lean theorem | Who asked, and what was known |
 |---|---|---|
-| $\log Q_n$ is convex for every $n\ge2$ | [`OMA.solution`](lean/Proof.lean#L9521) | The question on [MathOverflow](https://mathoverflow.net/questions/107534), exactly as asked. We found no earlier published proof for all $n$. |
-| $\log Q_n$ is strictly convex for every $n\ge2$ | [`strict_log_convexity`](lean/Strict.lean#L269) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 1 in its first form. |
-| The rise of the power mean strictly increases with the power | [`alzer_jagers`](lean/Strict.lean#L282) | Alzer and Jagers. Proved by G. Bennett and P. Gao in 2007 for powers up to 1. New above 1. |
-| Gao's quantity $P_n(r)$ strictly decreases for $r>1$ | [`gao_bennett`](lean/Strict.lean#L288) | [Gao](https://arxiv.org/abs/0704.2025) notes that this is equivalent to a question of Bennett from 2007. |
-| $R_n$ is not log-convex, for any $n\ge1$ | [`second_conjecture_false`](lean/Second.lean#L72) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 2, which claimed the opposite. We found no earlier disproof. |
+| $\log Q_n$ is convex for every $n\ge2$ | [`OMA.solution`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9521) | The question on [MathOverflow](https://mathoverflow.net/questions/107534), exactly as asked. We found no earlier published proof for all $n$. |
+| $\log Q_n$ is strictly convex for every $n\ge2$ | [`strict_log_convexity`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L269) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 1 in its first form. |
+| The rise of the power mean strictly increases with the power | [`alzer_jagers`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L282) | Alzer and Jagers. Proved by G. Bennett and P. Gao in 2007 for powers up to 1. New above 1. |
+| Gao's quantity $P_n(r)$ strictly decreases for $r>1$ | [`gao_bennett`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L288) | [Gao](https://arxiv.org/abs/0704.2025) notes that this is equivalent to a question of Bennett from 2007. |
+| $R_n$ is not log-convex, for any $n\ge1$ | [`second_conjecture_false`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean#L72) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 2, which claimed the opposite. We found no earlier disproof. |
 
 Every proof uses only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. The target statement was written by [@SulkBash](https://github.com/lefttosolve2/open-math-agents/pull/36542) before the proof existed.
 
@@ -150,17 +156,17 @@ GitHub repeats the check whenever the Lean files change. The badge at the top sh
 
 | File | Lines | Content |
 |---|---|---|
-| [`Statement.lean`](lean/Statement.lean) | 50 | The question, written independently of the proof |
-| [`Proof.lean`](lean/Proof.lean) | [1267–1648](lean/Proof.lean#L1267-L1648) | Steps 1 and 2: variance identity and the two recursions |
-| | [1649–2093](lean/Proof.lean#L1649-L2093) | Lists of two and three numbers |
-| | [61–1266](lean/Proof.lean#L61-L1266), [2853–5513](lean/Proof.lean#L2853-L5513) | Exponents up to 10, except for short lists, and shared bounds |
-| | [2094–2852](lean/Proof.lean#L2094-L2852) | Connection of the ranges, and exponents of at least $3(n+1)$ |
-| | [5514–9322](lean/Proof.lean#L5514-L9322) | Moderate and large exponents, with the exact certificates |
-| | [9325–9522](lean/Proof.lean#L9325-L9522) | Final assembly |
-| [`Strict.lean`](lean/Strict.lean) | [26–152](lean/Strict.lean#L26-L152) | Step 5: strict convexity |
-| | [154–208](lean/Strict.lean#L154-L208) | The two results on averages |
-| | [256–307](lean/Strict.lean#L256-L307) | Final statements |
-| [`Second.lean`](lean/Second.lean) | 132 | The second conjecture is false |
+| [`Statement.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Statement.lean) | 50 | The question, written independently of the proof |
+| [`Proof.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean) | [1267–1648](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1267-L1648) | Steps 1 and 2: variance identity and the two recursions |
+| | [1649–2093](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L1649-L2093) | Lists of two and three numbers |
+| | [61–1266](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L61-L1266), [2853–5513](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2853-L5513) | Exponents up to 10, except for short lists, and shared bounds |
+| | [2094–2852](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L2094-L2852) | Connection of the ranges, and exponents of at least $3(n+1)$ |
+| | [5514–9322](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L5514-L9322) | Moderate and large exponents, with the exact certificates |
+| | [9325–9522](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9325-L9522) | Final assembly |
+| [`Strict.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean) | [26–152](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L26-L152) | Step 5: strict convexity |
+| | [154–208](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L154-L208) | The two results on averages |
+| | [256–307](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L256-L307) | Final statements |
+| [`Second.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean) | 132 | The second conjecture is false |
 
 [Complete map](PROOF.md#layout-of-prooflean) · [Reusable lemmas](PROOF.md#reusable-pieces)
 

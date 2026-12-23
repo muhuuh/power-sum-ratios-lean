@@ -16,8 +16,8 @@
 | 8 December 2026 | Other Left to Solve contributors complete a second proof by a different route. | [Reduction](https://github.com/lefttosolve2/open-math-agents/pull/162473) · [Last step](https://github.com/lefttosolve2/open-math-agents/commit/81387ceb3d7100fc0bc6bae5af08b53c9e6fca3d) |
 | 9 December 2026 | The collection publishes the write-up, illustrated guide and verification guide. | [First edition](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) |
 | 15 December 2026 | Left to Solve reviews the statement and earlier work, and counts the problem as settled by this proof. | [Review on the problem page](https://lefttosolve.com/p/mo-107534) |
-| 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](lean/Strict.lean) |
-| 23 December 2026 | The second conjecture of the 2005 report turns out to be false for every $n$, and Lean checks the disproof. This is the new part of version 1.1.0. | [`lean/Second.lean`](lean/Second.lean) |
+| 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean) |
+| 23 December 2026 | The second conjecture of the 2005 report turns out to be false for every $n$, and Lean checks the disproof. This is the new part of version 1.1.0. | [`lean/Second.lean`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean) |
 | 23 December 2026 | This repository starts with a byte-identical copy of the 9 December folder. It adds the strict version, the animation, new pages and an automatic Lean check. | [First commit](https://github.com/muhuuh/power-sum-ratios-lean/tree/7429525) |
 | 23 December 2026 | Zenodo archives [version 1.0.0](https://github.com/muhuuh/power-sum-ratios-lean/tree/ccc3e9a8a56ea8c67225e2719146ee2fc71a2ec1) together with the original files of 9 December and checksums. | [DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539) |
 
@@ -73,3 +73,7 @@ The 9 December folder and the first commit here share the Git tree `4ebaf4e51e56
 ## How to cite
 
 Cite this work using [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538), which always leads to the newest version, or [the citation file](CITATION.cff). Version 1.0.0 without the second conjecture has [its own DOI](https://doi.org/10.5281/zenodo.25569539). For the conjecture itself, cite the [2005 report](https://ir.cwi.nl/pub/10943) by van de Lune and te Riele.
+
+## Lean 4.37.1 verification branch
+
+This branch adapts the [published files](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean) to Lean 4.37.1 and its module system, so that Palomar can check them. Claude agents prepared the port. The definition of the power sum and the four theorem statements are the same as in the published edition. [How to run the checks](VERIFY.md)

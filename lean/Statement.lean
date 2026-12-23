@@ -1,50 +1,52 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
-# Is $Q_n(x) = \sigma_{n+1}(x)/\sigma_n(x)$ logarithmically convex on $\mathbb{R}$?
+# Two conjectures on ratios of power sums
 
-Source: https://mathoverflow.net/questions/107534
-Credit: @SulkBash
-
-## The problem (as the source states it)
-
-Write $\sigma_n(x) := 1^x + 2^x + \cdots + n^x$.
-
-Question: is, for every (fixed) integer $n \ge 2$, the function
-$$x \in \mathbb{R} \mapsto Q_n(x) := \frac{1^x + 2^x + \cdots + n^x + (n+1)^x}{1^x + 2^x + \cdots + n^x}$$
-logarithmically convex on all of $\mathbb{R}$?
-
-Background from the source:
-- The question comes from J. van de Lune's work on Riemann sums for $\int_0^1 t^x \, dt$.
-- Log-convexity of $Q_n$ would give a simple proof that $h_n(x) = Q_n(x) (n/(n+1))^x$ is
-  strictly decreasing.
-- It would also prove a conjecture of H. Alzer and A. A. Jagers.
-- A comment on the source sketches a proof of log-convexity for $x \ge X_0$, with $X_0$ large.
-  The question is open.
-
-## Formalization notes
-
-* `powerSum n x = ∑ k ∈ Finset.Icc 1 n, (k : ℝ) ^ x` is $\sigma_n(x)$, with the real power
-  `Real.rpow`. Every base `k ≥ 1` is positive, so `(k : ℝ) ^ x = exp (x log k)` for every real `x`.
-* $Q_n(x) = \sigma_{n+1}(x) / \sigma_n(x)$ is positive for `n ≥ 1`. So "logarithmically convex
-  on all of $\mathbb{R}$" means that `x ↦ log (Q_n x)` is convex on `Set.univ`, which is what
-  `main` states.
-* The range is `n ≥ 2`, as in the source. The case `n = 1`, where $Q_1(x) = 1 + 2^x$, is
-  elementary.
-* The source asks a yes/no question and does not predict the answer. `main` states the answer
-  yes; a disproof would answer no.
+Adapted from the statement by @SulkBash and the proof credited in NOTICE.
+J. van de Lune and H. J. J. te Riele conjectured the first result in 2005 (Conjecture 1, first form).
+The last result disproves their Conjecture 2.
+The original edition is https://github.com/muhuuh/power-sum-ratios-lean version 1.1.0 (Lean 4.33.1).
+The pointwise positivity of the second derivative is outside these statements.
 -/
+
+@[expose] public section
 
 namespace OMA.S_mo_107534
 
 /-- $\sigma_n(x) = 1^x + 2^x + \cdots + n^x$. -/
 noncomputable def powerSum (n : ℕ) (x : ℝ) : ℝ := ∑ k ∈ Finset.Icc 1 n, (k : ℝ) ^ x
 
-/-- For every integer $n \ge 2$, $Q_n(x) = \sigma_{n+1}(x) / \sigma_n(x)$ is logarithmically
-convex on $\mathbb{R}$. -/
-theorem main :
-    ∀ n : ℕ, 2 ≤ n →
-      ConvexOn ℝ Set.univ (fun x : ℝ => Real.log (powerSum (n + 1) x / powerSum n x)) := by
+end OMA.S_mo_107534
+
+namespace PowerSumRatio
+
+open Set OMA.S_mo_107534
+
+/-- **Strict log-convexity.** For every `n ≥ 2`, `x ↦ log (σ_{n+1}(x) / σ_n(x))` is strictly convex on `ℝ`. -/
+theorem strict_log_convexity : ∀ n : ℕ, 2 ≤ n →
+    StrictConvexOn ℝ Set.univ (fun x : ℝ => Real.log (powerSum (n + 1) x / powerSum n x)) := by
   sorry
 
-end OMA.S_mo_107534
+/-- **Alzer-Jagers**, power form. -/
+theorem alzer_jagers : ∀ n : ℕ, 2 ≤ n → ∀ x y : ℝ, x < y → x ≠ 0 → y ≠ 0 →
+    ((powerSum (n + 1) x / ((n : ℝ) + 1)) / (powerSum n x / n)) ^ (1 / x)
+      < ((powerSum (n + 1) y / ((n : ℝ) + 1)) / (powerSum n y / n)) ^ (1 / y) := by
+  sorry
+
+/-- **Gao's form of Bennett's question**: `P_n(r)` is strictly decreasing for `r > 1`. -/
+theorem gao_bennett : ∀ n : ℕ, 2 ≤ n →
+    StrictAntiOn (fun r : ℝ =>
+      ((1 / (n : ℝ) * powerSum n r) / (1 / ((n : ℝ) + 1) * powerSum (n + 1) r)) ^ (1 / r))
+      (Set.Ioi 1) := by
+  sorry
+
+/-- **The report's second conjecture is false** for every `n ≥ 1`, even without strictness. -/
+theorem second_conjecture_false : ∀ n : ℕ, 1 ≤ n →
+    ¬ ConvexOn ℝ Set.univ
+      (fun s : ℝ => Real.log (powerSum (n + 1) s ^ 2 / (powerSum n s * powerSum (n + 2) s))) := by
+  sorry
+
+end PowerSumRatio

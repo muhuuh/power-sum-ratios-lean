@@ -1,6 +1,7 @@
-import OMAStatements.S_mo_107534
-import Mathlib
-import Proof -- `Proof.lean` in this folder, compiled unchanged
+module
+
+public import Mathlib
+public import Proof
 
 /-!
 # Strict log-convexity of ratios of power sums, and two monotonicity corollaries
@@ -21,6 +22,8 @@ mo-107534 (`OMA.solution` in `Proof.lean`) and enters as the explicit hypothesis
 Idea of the strictness: a convex real-analytic function on `ℝ` that is not strictly convex is
 affine, but `F n` is positive and tends to `0` at `-∞`, so it is not affine.
 -/
+
+@[expose] public section
 
 namespace PowerSumRatio
 
@@ -305,11 +308,3 @@ theorem all_lengths (n : ℕ) (hn : 1 ≤ n) :
     gaoP_strictAntiOn hn (convexOn_F hn)⟩
 
 end PowerSumRatio
-
-#check @OMA.solution
-#print axioms OMA.solution
-#print axioms PowerSumRatio.strict_log_convexity
-#print axioms PowerSumRatio.alzer_jagers_slope
-#print axioms PowerSumRatio.alzer_jagers
-#print axioms PowerSumRatio.gao_bennett
-#print axioms PowerSumRatio.all_lengths

@@ -1,4 +1,7 @@
-import Strict -- `Strict.lean` in this folder
+module
+
+public import Mathlib
+public import Strict
 
 /-!
 # The second conjecture of van de Lune and te Riele (2005) fails for every `n ≥ 1`
@@ -8,6 +11,8 @@ log-convex in `s` on `ℝ`. Its logarithm is `s * L + g s` with `g → 0` at `+�
 convex with limit `0`, hence nonnegative. But `g s < 0` for large `s`, because the largest base in the tails is
 `(n+1)/(n+2)`, and it comes from `σ_{n+2}` in the denominator.
 -/
+
+@[expose] public section
 
 namespace PowerSumRatio
 
@@ -127,6 +132,3 @@ theorem second_conjecture_false : ∀ n : ℕ, 1 ≤ n →
   linarith
 
 end PowerSumRatio
-
-#check @PowerSumRatio.second_conjecture_false
-#print axioms PowerSumRatio.second_conjecture_false

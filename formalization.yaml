@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: "Log-convexity of ratios of power sums: a proof and a disproof of two conjectures of van de Lune and te Riele"
+  description: >-
+    Write S(n, x) = 1^x + 2^x + ... + n^x for a positive integer n and a real
+    exponent x. For every n ≥ 2, the logarithm of S(n+1, x) / S(n, x) is a
+    strictly convex function of x on the whole real line. J. van de Lune and
+    H. J. J. te Riele conjectured this in 2005. Two consequences on power means
+    are included. The ratio of the power mean of 1, ..., n+1 to the power mean
+    of 1, ..., n strictly increases with the nonzero exponent. In the form
+    given by P. Gao, this answers a question of G. Bennett for exponents
+    above 1. The report's second conjecture, log-convexity of
+    S(n+1, x)^2 / (S(n, x) S(n+2, x)), is shown to be false for every n ≥ 1.
+  authors: ["Valentin Hornung"]
+  responsible_maintainers: ["Valentin Hornung"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CA, math.NT]
+  msc2020: ["26D15", "26A51", "11B57"]
+sources:
+  - title: "Log-convexity of ratios of power sums: a proof and a disproof of two conjectures of van de Lune and te Riele"
+    authors: ["Valentin Hornung"]
+    id: "https://doi.org/10.5281/zenodo.25571503"
+    relationship: adapts
+    note: >-
+      Version 1.1.0, the archived Lean 4.33.1 edition. This port keeps its
+      definition and the statements of all four theorems.
+  - title: "On some conjectural inequalities and their consequences"
+    authors: ["J. van de Lune", "H. J. J. te Riele"]
+    type: paper
+    id: "https://ir.cwi.nl/pub/10943"
+    location: "Part I, first conjecture, forms (A) and (B). Part II, second conjecture"
+    relationship: independently-proves
+    note: >-
+      CWI report PNA-R0502 of 2005. We prove the first conjecture as strict
+      log-convexity and disprove the second. The form of the first conjecture
+      with a positive second derivative at every point is outside this submission.
+  - title: "A Note on Sums of Powers"
+    authors: ["Peng Gao"]
+    type: paper
+    id: "https://arxiv.org/abs/0704.2025"
+    location: "Section 1, the question after inequality (1.3)"
+    relationship: independently-proves
+    note: >-
+      Gao states that Bennett's question is equivalent to P_n(r) decreasing for
+      r > 1. We prove that monotonicity. The equivalence itself is not formalized.
+related_formalizations:
+  - id: "https://github.com/muhuuh/power-sum-ratios-lean"
+    relationship: adapts
+    note: "Published Lean 4.33.1 edition with the mathematical exposition and an automatic check."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/217918"
+    relationship: adapts
+    note: "Original proof of log-convexity. The formal statement and its author are credited in NOTICE."
+status:
+  scope: >-
+    Strict log-convexity and its two consequences for every integer n ≥ 2, and
+    the failure of the second conjecture for every n ≥ 1. The stronger pointwise
+    form of the first conjecture, a positive second derivative at every real x,
+    is not proved here.
+  main_results:
+    - declaration: PowerSumRatio.strict_log_convexity
+      file: lean/Strict.lean
+      comparator_config: comparator.json
+    - declaration: PowerSumRatio.alzer_jagers
+      file: lean/Strict.lean
+      comparator_config: comparator.json
+    - declaration: PowerSumRatio.gao_bennett
+      file: lean/Strict.lean
+      comparator_config: comparator.json
+    - declaration: PowerSumRatio.second_conjecture_false
+      file: lean/Second.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude agents wrote the Lean proofs, the exposition and this port under
+        the direction of Valentin Hornung.
+fidelity:
+  divergences: >-
+    The report states its first conjecture in several forms and calls them
+    equivalent. We prove strict log-convexity. A positive second derivative at
+    every x is a stronger pointwise statement and is not proved. The report states
+    both conjectures for every n ≥ 1. The first three targets assume n ≥ 2, as in
+    the original formal statement. The Alzer–Jagers target compares
+    nonzero exponents only, because the ratio of power means is defined at
+    exponent zero by a limit. The third target is the monotonicity that Gao
+    states is equivalent to Bennett's question. The equivalence is not part of
+    the Lean files. The fourth target negates convexity of the logarithm for every
+    n ≥ 1, which is stronger than negating strict convexity.
+review:
+  status: unchecked
+  notes: >-
+    The original log-convexity proof passed the upstream Lean checker and review
+    at Left to Solve. No specialist has reviewed the mathematics or the priority
+    claims.
+acknowledgements: >-
+  The formal target was written by SulkBash. The attribution of the original
+  files is preserved in NOTICE.

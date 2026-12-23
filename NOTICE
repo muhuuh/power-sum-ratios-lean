@@ -1,5 +1,10 @@
 Power-sum ratios, a 2005 conjecture of van de Lune and te Riele
 
+This branch adapts the published Lean files to Lean 4.37.1 for Palomar.
+The published files are preserved at
+https://github.com/muhuuh/power-sum-ratios-lean/tree/d92fa8df2528f464a7d765d1a462c9d2f7d374de
+Their origin is as follows.
+
 lean/Statement.lean and lean/Proof.lean have been copied without
 modification from https://github.com/lefttosolve2/open-math-agents
 at revision ecd663804e6821255d77df52102e548bbfb5ebed.

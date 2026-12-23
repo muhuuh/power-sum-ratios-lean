@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Statement",
+  "solution_module": "Second",
+  "theorem_names": [
+    "PowerSumRatio.strict_log_convexity",
+    "PowerSumRatio.alzer_jagers",
+    "PowerSumRatio.gao_bennett",
+    "PowerSumRatio.second_conjecture_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -6,10 +6,10 @@
 
 | Goal | Start here |
 |---|---|
-| Inspect the statements | [Upstream target](lean/Statement.lean#L45) · [Strict version and consequences](lean/Strict.lean#L268-L305) |
+| Inspect the statements | [Upstream target](lean/Statement.lean#L45) · [Strict version and consequences](lean/Strict.lean#L268-L305) · [Second conjecture](lean/Second.lean#L72) |
 | See the automatic check | [Latest runs on GitHub](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml) · [What it does](#automatic-check) |
 | Read the recorded results | [Local run](verification/lean.txt) · [Upstream CI](https://github.com/lefttosolve2/open-math-agents/actions/runs/47715236241/job/146289841364) |
-| Rebuild all three bundled files | [Standalone instructions](#run-the-bundled-check) |
+| Rebuild all bundled files | [Standalone instructions](#run-the-bundled-check) |
 | Reproduce the upstream submission | [Original checker](#run-the-upstream-checker) |
 
 ## Run the bundled check
@@ -38,11 +38,11 @@ The script checks the hashes and compiles fresh copies of the statement, the mai
 
 ## Automatic check
 
-GitHub runs the same script on a fresh Linux machine whenever the Lean files, the script or the workflow change. It installs the pinned Lean version, downloads the prebuilt Mathlib cache and compiles all three files. It then runs `leanchecker`, the replay tool that comes with Lean. The tool loads the compiled files and has the kernel check every declaration in `Proof.lean` and `Strict.lean` again, including the 191 certificate checks. To do the same on your computer, add `--replay` to the last command [above](#run-the-bundled-check). A green badge on the [homepage](README.md) means that the latest run passed. [Workflow](.github/workflows/lean.yml) · [Runs and logs](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
+GitHub runs the same script on a fresh Linux machine whenever the Lean files, the script or the workflow change. It installs the pinned Lean version, downloads the prebuilt Mathlib cache and compiles all files. It then runs `leanchecker`, the replay tool that comes with Lean. The tool loads the compiled files and has the kernel check every declaration in `Proof.lean`, `Strict.lean` and `Second.lean` again, including the 191 certificate checks. To do the same on your computer, add `--replay` to the last command [above](#run-the-bundled-check). A green badge on the [homepage](README.md) means that the latest run passed. [Workflow](.github/workflows/lean.yml) · [Runs and logs](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
 
 ## Upstream record
 
-The steps under [Run the upstream checker](#run-the-upstream-checker) rebuild the merged main proof. The target is `OMA.S_mo_107534.main` and the proof is `OMA.solution`. They do not cover `Strict.lean`. [Merged PR](https://github.com/lefttosolve2/open-math-agents/pull/217918) · [Passing CI check](https://github.com/lefttosolve2/open-math-agents/actions/runs/47715236241/job/146289841364)
+The steps under [Run the upstream checker](#run-the-upstream-checker) rebuild the merged main proof. The target is `OMA.S_mo_107534.main` and the proof is `OMA.solution`. They do not cover `Strict.lean` or `Second.lean`. [Merged PR](https://github.com/lefttosolve2/open-math-agents/pull/217918) · [Passing CI check](https://github.com/lefttosolve2/open-math-agents/actions/runs/47715236241/job/146289841364)
 
 ## Pinned sources
 
@@ -58,10 +58,11 @@ The steps under [Run the upstream checker](#run-the-upstream-checker) rebuild th
 | [`lean/Statement.lean`](lean/Statement.lean) | `52fc8283a9fbc5c53eb3fc1e358a534f0eb6874842b395897f5a36cb35e45738` |
 | [`lean/Proof.lean`](lean/Proof.lean) | `cfea6d3a73a4c47bb389da1abb8f9e619128a7e4f78c944e56edae62f80c4e3d` |
 | [`lean/Strict.lean`](lean/Strict.lean) | `a3c5b6959604f1b11c2ea31367a484a7bf036e9d14b1213f1e0268f4a1f4f918` |
+| [`lean/Second.lean`](lean/Second.lean) | `f2ccdb553e8781d17593dd15b67918c282b5935b8e97180bc5b43f2e6fa4abfc` |
 
 The first two files come from [the pinned statement](https://github.com/lefttosolve2/open-math-agents/blob/ecd663804e6821255d77df52102e548bbfb5ebed/statements/mo-107534.lean) and [the pinned proof](https://github.com/lefttosolve2/open-math-agents/blob/ecd663804e6821255d77df52102e548bbfb5ebed/proofs/mo-107534.lean). The statement module contains the catalog's placeholder for the target type. The axiom report for `OMA.solution` checks that the proof does not depend on that placeholder.
 
-`Strict.lean` is not part of the upstream repository. It imports the main proof and derives the strict version from it.
+`Strict.lean` is not part of the upstream repository. It imports the main proof and derives the strict version from it. `Second.lean` disproves the second conjecture. It was added after version 1.0.0, so the archived version does not contain it.
 
 The hashes are for the repository bytes with LF line endings. On Windows, compare against the raw blobs or use a checkout with `core.autocrlf=false`.
 

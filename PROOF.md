@@ -12,6 +12,7 @@ This page contains the full argument. The [homepage](README.md) explains the res
 |---|---|
 | Checked by Lean, `Proof.lean` | Log-convexity (non-strict) of $\sigma_{n+1}/\sigma_n$ for every $n\ge2$ and every real $x$ |
 | Checked by Lean, `Strict.lean` | Strict log-convexity on $\mathbb R$; the Alzer–Jagers ratio strictly increases over all nonzero exponents; $P_n(r)$ strictly decreases for $r>1$, which is Gao's form of Bennett's question ([Consequences](#consequences)) |
+| Checked by Lean, `Second.lean` | The second conjecture of the 2005 report is false for every $n\ge1$ ([proof](#the-second-conjecture-is-false)) |
 | Pen-and-paper, not formalized | $(\log Q_n)''>0$ for $n\ge4$ and $x\le-1$ (the [worked case](#worked-case-negative-exponents)); the normalized ratio, the value of the Alzer–Jagers ratio at exponent zero, and Bennett's question in his own terms ([Consequences](#consequences)) |
 | Numerical or heuristic, not used by the proof | The margins and expansions in [Where the difficulty lies](#where-the-difficulty-lies) |
 
@@ -180,10 +181,42 @@ Each item says which part Lean checks. The rest is a pen-and-paper deduction fro
 - **Alzer–Jagers monotonicity (checked by Lean for nonzero exponents).** Alzer and Jagers asked whether the ratio of the power means of $1,\ldots,n+1$ and $1,\ldots,n$ increases with the exponent. The 2005 report identifies this as a consequence of log-convexity and sketches the case $x>0$. For $x\ne0$, the logarithm of this ratio, $[nQ_n(x)/(n+1)]^{1/x}$, is $(F_n(x)-F_n(0))/x=\int_0^1 F_n'(tx) dt$. A differentiable strictly convex function has a strictly increasing derivative, so the integrand strictly increases with $x$ for every $t>0$. The integral form also gives the continuous extension at zero, where the logarithm takes the value $F_n'(0)$. Thus the ratio of power means strictly increases on all of $\mathbb R$. The non-strict version needs only the Lean theorem, because the slopes $(F_n(x)-F_n(0))/x$ of a convex function never decrease. **What was known:** Bennett and, by a different argument, Gao proved the case $x\le1$ in 2007. The new range is $x>1$. [Lean statement](lean/Strict.lean#L282) · [Prior work](#prior-and-related-work) · [Figure for three lists](figures/power-means.png)
 - **Bennett's question on meaningful sequences (Gao's form checked by Lean).** Gao notes that the question is equivalent to $P_n(r)$ decreasing for $r>1$, where $P_n(r)$ is the reciprocal of the ratio above. Lean checks that it strictly decreases there, for every $n\ge1$. [Lean theorem](lean/Strict.lean#L295). The equivalence is not in our Lean files. The same conclusion can be reached directly from Bennett's definition, by hand. For a positive sequence $a$ with averages $C_n=\frac1n\sum_{r\le n}a_r$, put $\alpha_n(p)=\frac1n\sum_{r\le n}(a_r/C_n)^p$. Call $a$ *power meaningful* if, as $n$ grows, $\alpha_n(p)$ never decreases for real $p\notin[0,1]$ and never increases for $0<p<1$. Bennett asked in 2007 whether $(n^s)$ has this property for every $s>1$. It does, for every real $s$. Put $g(x)=F_n(x)-F_n(0)$, the logarithm of $\frac{\sigma_{n+1}(x)}{n+1}\big/\frac{\sigma_n(x)}{n}$. For $a_r=r^s$ one gets $\log(\alpha_{n+1}(p)/\alpha_n(p))=g(ps)-p\cdot g(s)$. Since $g$ is convex and $g(0)=0$, the right-hand side is at least $0$ for $p>1$ and at most $0$ for $0<p<1$. For $p<0$, the point $0$ equals $\frac{1}{1-p}\cdot ps+\frac{-p}{1-p}\cdot s$, so convexity gives $0\le g(ps)-p\cdot g(s)$ again. This uses the Lean theorem for $n\ge2$ and the elementary convexity of $F_1(x)=\log(1+2^x)$ for $n=1$.
 
+## The second conjecture is false
+
+Part II of the 2005 report conjectures that for every fixed $n\ge1$ the function
+
+$$
+R_n(x)=\frac{\sigma_{n+1}(x)^2}{\sigma_n(x)\sigma_{n+2}(x)}=\frac{Q_n(x)}{Q_{n+1}(x)}
+$$
+
+is log-convex on $\mathbb R$. **This fails for every $n\ge1$, and Lean has checked it.** [Lean theorem](lean/Second.lean#L72) · [CWI report, Part II](https://ir.cwi.nl/pub/10943/10943D.pdf)
+
+**Proof.** Divide each sum by its largest term and write $\sigma_m(x)=m^x(1+t_m(x))$ with $t_m(x)=\sum_{k<m}(k/m)^x$. Then
+
+$$
+\log R_n(x)=x\log\frac{(n+1)^2}{n(n+2)}+g(x),\qquad g=2\log(1+t_{n+1})-\log(1+t_n)-\log(1+t_{n+2}).
+$$
+
+As $x\to+\infty$, every $t_m(x)$ tends to $0$, so $g(x)\to0$.
+
+First, if $R_n$ were log-convex, then $g\ge0$. In that case $g$ would be convex, because it differs from $\log R_n$ by a linear function. A convex function with a finite limit at $+\infty$ never increases, so it stays at or above that limit. [Lean lemma](lean/Second.lean#L19)
+
+Second, $g(x)<0$ for all large $x$. We have $t_n\ge0$ and $t_{n+1}(x)\le n\bigl(\tfrac{n}{n+1}\bigr)^x$. For $x\ge0$, the last term of $t_{n+2}$ gives $\log(1+t_{n+2}(x))\ge\tfrac12\bigl(\tfrac{n+1}{n+2}\bigr)^x$. Therefore
+
+$$
+g(x)\le2n\Bigl(\frac{n}{n+1}\Bigr)^x-\frac12\Bigl(\frac{n+1}{n+2}\Bigr)^x.
+$$
+
+Since $\frac{n+1}{n+2}>\frac{n}{n+1}$, the second term wins as soon as $x$ is large enough. This contradicts $g\ge0$. ∎
+
+**Where it fails (numerical).** The second derivative of $\log R_n$ changes sign near $x=6.25$ for $n=1$, $11.19$ for $n=2$, $15.91$ for $n=3$ and $47.68$ for $n=10$. Its negative values are small, at most about $0.0024$ in size for $n=1$ and $0.0000013$ for $n=10$. This may be why the tests in the report did not show it. An exact example is $n=1$ with the exponents $6,7,8$ (see the [homepage](README.md#the-second-conjecture-is-false)).
+
+**The general pattern of the report (pen-and-paper).** Section 6 of Part II asks the same for $m$ steps instead of one or two. In that expression the dominant term of $g$ has the sign $(-1)^{m+1}$. So the same argument excludes log-convexity for every even $m$ and every $n$. For odd $m$ it gives no information. The case $m=1$ is the theorem above.
+
 ## Open questions
 
 - **Pointwise strict curvature.** Can one prove $v<(1-p)\mu^2$ for every $n\ge2$ and real $x$? The worked case gives a positive margin for $n\ge4$ and $x\le-1$. For the other ranges, start from the bound that each branch actually returns. A strict polynomial sign result has to survive the transfer back to the variance inequality. The packed-coefficient checker already has a strict mode. [Strict option in the certificate checker](lean/Proof.lean#L6842) · [Final case split](lean/Proof.lean#L9505)
-- **The next comparison in the 2005 report.** Its second conjecture asks for log-convexity of $\sigma_{n+1}^2/(\sigma_n\sigma_{n+2})=Q_n/Q_{n+1}$. In the notation above, this is $F_n''(x)\ge F_{n+1}''(x)$. The present result gives the sign of each curvature separately. A proof of the comparison would need to control how the variance gain changes when a further term is added. The recursions in $N$ above may be a natural starting point. [CWI report, Part II](https://ir.cwi.nl/pub/10943/10943D.pdf)
+- **Longer comparisons.** For odd $m\ge3$, the general pattern in Section 6 of Part II of the [2005 report](https://ir.cwi.nl/pub/10943/10943D.pdf) is not excluded by the argument [above](#the-second-conjecture-is-false). The report found exceptions for small $n$ from $m=5$ on.
 - **A shorter proof.** The certificates cover regions where the margin is of order $\nu\theta^2$. An asymptotic argument with explicit constants, valid for $N$ above some modest bound, would replace most of lines 5514–9322 with a finite check.
 
 ## Reusable pieces

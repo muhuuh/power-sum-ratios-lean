@@ -1,4 +1,4 @@
-"""Check the log-convexity theorem and its strict version using a local Mathlib build."""
+"""Check the log-convexity theorem, its strict version and the disproof of the second conjecture using a local Mathlib build."""
 import hashlib
 import json
 import os
@@ -17,12 +17,14 @@ HASHES = {
     "Statement.lean": "52fc8283a9fbc5c53eb3fc1e358a534f0eb6874842b395897f5a36cb35e45738",
     "Proof.lean": "cfea6d3a73a4c47bb389da1abb8f9e619128a7e4f78c944e56edae62f80c4e3d",
     "Strict.lean": "a3c5b6959604f1b11c2ea31367a484a7bf036e9d14b1213f1e0268f4a1f4f918",
+    "Second.lean": "f2ccdb553e8781d17593dd15b67918c282b5935b8e97180bc5b43f2e6fa4abfc",
 }
 GUARD = """import Strict
 example : type_of% @_root_.OMA.S_mo_107534.main := _root_.OMA.solution
 """
 RESULTS = ["OMA.solution"] + ["PowerSumRatio." + name for name in (
-    "strict_log_convexity", "alzer_jagers_slope", "alzer_jagers", "gao_bennett", "all_lengths")]
+    "strict_log_convexity", "alzer_jagers_slope", "alzer_jagers", "gao_bennett", "all_lengths",
+    "second_conjecture_false")]
 
 
 def require(ok, message):
@@ -68,7 +70,7 @@ def main():
         target = work / "OMAStatements/S_mo_107534.lean"
         target.parent.mkdir()
         shutil.copyfile(ROOT / "lean/Statement.lean", target)
-        for name in ("Proof.lean", "Strict.lean"):
+        for name in ("Proof.lean", "Strict.lean", "Second.lean"):
             shutil.copyfile(ROOT / "lean" / name, work / name)
         run("-j4", "-R", ".", "-o", "OMAStatements/S_mo_107534.olean", "OMAStatements/S_mo_107534.lean")
         print("Compiled the target in a fresh directory.", flush=True)
@@ -78,6 +80,10 @@ def main():
         output = run("-j4", "-R", ".", "-o", "Strict.olean", "Strict.lean")
         print("Compiled Strict.lean after", round(time.monotonic() - started), "s. Lean's report:")
         print(output.strip(), flush=True)
+        second = run("-j4", "-R", ".", "-o", "Second.olean", "Second.lean")
+        print("Compiled Second.lean after", round(time.monotonic() - started), "s. Lean's report:")
+        print(second.strip(), flush=True)
+        output += second
         (work / "Guard.lean").write_bytes(GUARD.encode("utf-8"))
         run("-j4", "Guard.lean")
         print("OMA.solution matches the target.")
@@ -89,8 +95,8 @@ def main():
             print(name + ":", ", ".join(sorted(axioms)))
         if "--replay" in sys.argv:
             # The kernel checks every declaration again from the compiled files.
-            print(run("-v", "Proof", "Strict", tool="leanchecker").strip())
-            print("Replayed Proof and Strict in the kernel.")
+            print(run("-v", "Proof", "Strict", "Second", tool="leanchecker").strip())
+            print("Replayed Proof, Strict and Second in the kernel.")
         print("Elapsed seconds:", round(time.monotonic() - started))
 
 

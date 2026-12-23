@@ -12,12 +12,12 @@ You can see the pattern in averages. Add 3 to the list 1, 2. The ordinary averag
 
 [Still image](figures/power-means.png) · [Recreate the animation](figures/draw.py)
 
-**Scope.** Lean checked the conjecture in its first form, *strict log-convexity*, for every list with at least two numbers. The 2005 report also states a slightly stronger form about the curvature at every single point. That form [remains open](#what-remains-open).
+**Scope.** Lean checked the conjecture in its first form, *strict log-convexity*, for every list with at least two numbers. The 2005 report also states a slightly stronger form about the curvature at every single point. That form [remains open](#what-remains-open). The report also contains a second conjecture. It turned out to be [false](#the-second-conjecture-is-false).
 
 | Where to start | On this page | Details |
 |---|---|---|
 | A first encounter | [One more number](#one-more-number) · [The pattern behind it](#the-pattern-behind-it) | [Illustrated guide](ONE_PAGER.md) |
-| The mathematics | [The theorem](#the-theorem) · [Why it is hard](#why-it-is-hard) · [How the proof works](#how-the-proof-works) | [Full proof](PROOF.md) |
+| The mathematics | [The theorem](#the-theorem) · [Why it is hard](#why-it-is-hard) · [How the proof works](#how-the-proof-works) · [The second conjecture](#the-second-conjecture-is-false) | [Full proof](PROOF.md) |
 | Verification | [What Lean checked](#what-lean-checked) · [Map of the Lean files](#map-of-the-lean-files) | [Check it yourself](VERIFY.md) |
 | Context | [What remains open](#what-remains-open) · [Earlier work and credit](#earlier-work-and-credit) | [History](HISTORY.md) |
 
@@ -105,6 +105,24 @@ This is not automatic. The numbers 0 and 10 have variance 25. If 11 joins them, 
 
 **5. From convex to strictly convex.** Steps 1 to 4 show that $\log Q_n$ is convex. If it were not strictly convex, it would have to be a straight line, because it is an analytic function. But it is positive everywhere and tends to 0 as $x\to-\infty$, which no straight line does. [The strictness argument](PROOF.md#scope-relative-to-the-2005-conjecture)
 
+## The second conjecture is false
+
+The 2005 report also compares three neighboring sums. Write $\sigma_n(x)=1^x+2^x+\cdots+n^x$. The second conjecture says that
+
+$$
+R_n(x)=\frac{\sigma_{n+1}(x)^2}{\sigma_n(x)\sigma_{n+2}(x)}
+$$
+
+is log-convex too, for every $n$. The authors tested it on a computer and found no exception. **It is false for every $n\ge1$.** The failure appears only at large exponents, and it is small.
+
+For $n=1$ you can check it by hand. If $R_1$ were log-convex, then $R_1(7)^2$ would be at most $R_1(6)\cdot R_1(8)$. But
+
+$$
+R_1(7)^2=\Bigl(\frac{129^2}{2316}\Bigr)^2\approx51.63,\qquad R_1(6)\cdot R_1(8)=\frac{65^2}{794}\cdot\frac{257^2}{6818}\approx51.55.
+$$
+
+[Short proof for all lists](PROOF.md#the-second-conjecture-is-false) · [Lean theorem](lean/Second.lean#L72)
+
 ## What Lean checked
 
 | Result | Lean theorem | Who asked, and what was known |
@@ -113,6 +131,7 @@ This is not automatic. The numbers 0 and 10 have variance 25. If 11 joins them, 
 | $\log Q_n$ is strictly convex for every $n\ge2$ | [`strict_log_convexity`](lean/Strict.lean#L269) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 1 in its first form. |
 | The rise of the power mean strictly increases with the power | [`alzer_jagers`](lean/Strict.lean#L282) | Alzer and Jagers. Proved by G. Bennett and P. Gao in 2007 for powers up to 1. New above 1. |
 | Gao's quantity $P_n(r)$ strictly decreases for $r>1$ | [`gao_bennett`](lean/Strict.lean#L288) | [Gao](https://arxiv.org/abs/0704.2025) notes that this is equivalent to a question of Bennett from 2007. |
+| $R_n$ is not log-convex, for any $n\ge1$ | [`second_conjecture_false`](lean/Second.lean#L72) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 2, which claimed the opposite. We found no earlier disproof. |
 
 Every proof uses only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. The target statement was written by [@SulkBash](https://github.com/lefttosolve2/open-math-agents/pull/36542) before the proof existed.
 
@@ -123,7 +142,6 @@ GitHub repeats the check whenever the Lean files change. The badge at the top sh
 ## What remains open
 
 - **Positive curvature at every point.** The 2005 report lists six forms of the conjecture and calls them equivalent. One of them asks for more than strict convexity: the second derivative of $\log Q_n$ should be positive at every single $x$. A strictly convex curve can be flat for an instant, so this does not follow. We have it only for $n\ge4$ and $x\le-1$, by an argument on paper.
-- **The second conjecture of the report.** It compares three neighboring sums instead of two, and our result does not answer it.
 - **A shorter proof.** The main file has 9,522 lines. About 40% of them handle moderate and large exponents.
 
 [Open questions in detail](PROOF.md#open-questions)
@@ -142,6 +160,7 @@ GitHub repeats the check whenever the Lean files change. The badge at the top sh
 | [`Strict.lean`](lean/Strict.lean) | [26–152](lean/Strict.lean#L26-L152) | Step 5: strict convexity |
 | | [154–208](lean/Strict.lean#L154-L208) | The two results on averages |
 | | [256–307](lean/Strict.lean#L256-L307) | Final statements |
+| [`Second.lean`](lean/Second.lean) | 132 | The second conjecture is false |
 
 [Complete map](PROOF.md#layout-of-prooflean) · [Reusable lemmas](PROOF.md#reusable-pieces)
 

@@ -17,6 +17,7 @@
 | 9 December 2026 | The collection publishes the write-up, illustrated guide and verification guide. | [First edition](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) |
 | 15 December 2026 | Left to Solve reviews the statement and earlier work, and counts the problem as settled by this proof. | [Review on the problem page](https://lefttosolve.com/p/mo-107534) |
 | 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](lean/Strict.lean) |
+| 23 December 2026 | The second conjecture of the 2005 report turns out to be false for every $n$, and Lean checks the disproof. It was added after version 1.0.0. | [`lean/Second.lean`](lean/Second.lean) |
 | 23 December 2026 | This repository starts with a byte-identical copy of the 9 December folder. It adds the strict version, the animation, new pages and an automatic Lean check. | [First commit](https://github.com/muhuuh/power-sum-ratios-lean/tree/7429525) |
 | 23 December 2026 | Zenodo archives [version 1.0.0](https://github.com/muhuuh/power-sum-ratios-lean/tree/ccc3e9a8a56ea8c67225e2719146ee2fc71a2ec1) together with the original files of 9 December and checksums. | [DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539) |
 
@@ -25,6 +26,8 @@ The 9 December folder and the first commit here share the Git tree `4ebaf4e51e56
 ## What can be credited to this work?
 
 **The conjecture.** The proof covers every $n\ge2$ and every real exponent. It is the first published, machine-checked proof that we know of. We searched the web, arXiv and zbMATH Open up to 23 December 2026. zbMATH Open does not list the 2005 report, so we could not look up its citations there. We have not searched MathSciNet, and no specialist has reviewed the priority claim.
+
+**The second conjecture.** The disproof for every $n\ge1$ is new as far as we know. A web search on 23 December 2026 found no earlier one.
 
 **The power-mean ratio.** For exponents up to 1, the result belongs to Bennett and Gao. The range above 1 is new here. It answers Bennett's question through an equivalence noted by Gao. We know Bennett's paper only through Gao and Jameson.
 

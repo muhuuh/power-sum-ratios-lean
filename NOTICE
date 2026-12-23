@@ -9,7 +9,7 @@ Licensed under the Apache License, Version 2.0.
 
 The statement is credited to @SulkBash and the proof to @muhuuh.
 
-lean/Strict.lean, the documentation, the figures and the scripts are not part
+lean/Strict.lean, lean/Second.lean, the documentation, the figures and the scripts are not part
 of that repository. Copyright 2026 muhuuh, licensed under the Apache License,
 Version 2.0. The documentation revises the 9 December 2026 publication in
 https://github.com/muhuuh/open_math_solved.

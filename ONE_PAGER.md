@@ -2,7 +2,7 @@
 
 [Homepage and animation](README.md) · [Full mathematical proof](PROOF.md) · [Verification](VERIFY.md) · [History and credit](HISTORY.md)
 
-**The more an average favors large numbers, the more the next whole number lifts it.** This is true for every list 1, 2, …, n. It follows from a conjecture that Jan van de Lune and Herman te Riele stated in 2005 and that is now proved. This page follows one small example and does the arithmetic by hand.
+**The more an average favors large numbers, the more the next whole number lifts it.** This is true for every list 1, 2, …, n with at least two numbers. It follows from a conjecture that Jan van de Lune and Herman te Riele stated in 2005 and that is now proved. This page follows one small example and does the arithmetic by hand.
 
 ## Add 3 to the list 1, 2
 

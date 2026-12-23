@@ -1,6 +1,6 @@
 # Strict log-convexity of ratios of consecutive power sums
 
-[Homepage and animation](README.md) · [Illustrated guide](ONE_PAGER.md) · [Proof at a glance](#proof-at-a-glance) · [Two recursions](#two-recursions-in-the-number-of-terms) · [Every exponent](#covering-every-exponent) · [Map of the Lean proof](#layout-of-prooflean) · [Verification](VERIFY.md) · [History](HISTORY.md)
+[Homepage and animation](README.md) · [Illustrated guide](ONE_PAGER.md) · [Proof at a glance](#proof-at-a-glance) · [Two recursions](#two-recursions-in-the-number-of-terms) · [Every exponent](#covering-every-exponent) · [Map of the Lean proof](#layout-of-prooflean) · [Verification](VERIFY.md) · [History](HISTORY.md) · [DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539)
 
 Let $\sigma_n(x)=1^x+2^x+\cdots+n^x$. **For every integer $n\ge2$, the function $x\mapsto\log\bigl(\sigma_{n+1}(x)/\sigma_n(x)\bigr)$ is strictly convex on $\mathbb R$.** This is the first form of Conjecture 1 in the [2005 report](https://ir.cwi.nl/pub/10943) of van de Lune and te Riele. The non-strict statement answers [MathOverflow 107534](https://mathoverflow.net/questions/107534/is-q-nx-sigma-n1x-sigma-nx-logarithmically-convex-on-mathbfr).
 

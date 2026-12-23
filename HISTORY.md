@@ -18,6 +18,7 @@
 | 15 December 2026 | Left to Solve reviews the statement and earlier work, and counts the problem as settled by this proof. | [Review on the problem page](https://lefttosolve.com/p/mo-107534) |
 | 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](lean/Strict.lean) |
 | 23 December 2026 | This repository starts with a byte-identical copy of the 9 December folder. It adds the strict version, the animation, new pages and an automatic Lean check. | [First commit](https://github.com/muhuuh/power-sum-ratios-lean/tree/7429525) |
+| 23 December 2026 | Zenodo archives [version 1.0.0](https://github.com/muhuuh/power-sum-ratios-lean/tree/ccc3e9a8a56ea8c67225e2719146ee2fc71a2ec1) together with the original files of 9 December and checksums. | [DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539) |
 
 The 9 December folder and the first commit here share the Git tree `4ebaf4e51e568d18512b86304be15c880a71f89a`.
 
@@ -68,4 +69,4 @@ The 9 December folder and the first commit here share the Git tree `4ebaf4e51e56
 
 ## How to cite
 
-Use [the citation file](CITATION.cff). For the conjecture itself, cite the [2005 report](https://ir.cwi.nl/pub/10943) by van de Lune and te Riele.
+Cite version 1.0.0 using [DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539) or [the citation file](CITATION.cff). For the conjecture itself, cite the [2005 report](https://ir.cwi.nl/pub/10943) by van de Lune and te Riele.

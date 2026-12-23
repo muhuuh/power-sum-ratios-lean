@@ -26,6 +26,8 @@ git -C ../mathlib-power-sums rev-parse HEAD
 python3 verify.py ../mathlib-power-sums
 ```
 
+To check the archived version, download and extract `power-sum-ratios-lean-1.0.0.zip` from Zenodo ([DOI 10.5281/zenodo.25569539](https://doi.org/10.5281/zenodo.25569539)). Open the extracted `power-sum-ratios-lean-1.0.0` folder and start at `elan toolchain install` in the commands above. The archive includes checksums for all files.
+
 The revision must match the pin below. You can also pass the Mathlib directory from an existing Lake project to [verify.py](verify.py). On Windows, use `python -X utf8 verify.py PATH_TO_MATHLIB` with the same cached dependencies. Keep LF line endings for the Lean files.
 
 The script checks the hashes and compiles fresh copies of the statement, the main proof and the strict version, in that order. It then checks that `OMA.solution` has the type of the upstream target. It does not use an existing build of this solution. The expected result is a type match for `OMA.solution`, and exactly the axioms `Classical.choice`, `Quot.sound` and `propext` for each of the six listed theorems.

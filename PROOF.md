@@ -71,7 +71,7 @@ Adding a point can lower the variance. With equal weights, the variance of $0,10
 Fix $x$ and write $\sigma_j=\sigma_j(x)$, $\tau_j=\sum_{k\le j}k^x\log(j/k)$, and $\rho_j=\sum_{k\le j}k^x\log^2(j/k)$, with $\tau_1=\rho_1=0$. Log-convexity at $N=n+1$ terms is $G_N\ge0$, where
 
 $$
-G_N=(\sigma_N+\sigma_{N-1})\,\tau_N^2-\sigma_{N-1}\sigma_N\,\rho_N=(n+1)^{3x}\cdot\texttt{Fnf}\,n\,x .
+G_N=(\sigma_N+\sigma_{N-1})\cdot\tau_N^2-\sigma_{N-1}\sigma_N\cdot\rho_N=(n+1)^{3x}\cdot\texttt{Fnf}\ n\ x .
 $$
 
 [`G`](lean/Proof.lean#L1393) · [`G_eq_Fnf`](lean/Proof.lean#L1573)
@@ -79,7 +79,7 @@ $$
 **First recursion.** Since $\tau_{j+1}=\tau_j+\sigma_j\log\frac{j+1}{j}$ and similarly for $\rho$, one has the exact identity
 
 $$
-\sigma_{N-1}\,G_{N+1}=\sigma_N\bigl(\sigma_{N-1}\tau_{N+1}^2-\sigma_{N+1}\tau_N^2\bigr)+\sigma_{N+1}\,G_N .
+\sigma_{N-1}\cdot G_{N+1}=\sigma_N\bigl(\sigma_{N-1}\tau_{N+1}^2-\sigma_{N+1}\tau_N^2\bigr)+\sigma_{N+1}\cdot G_N .
 $$
 
 So $G_N\ge0$ and $D_N:\ \sigma_{N+1}\tau_N^2\le\sigma_{N-1}\tau_{N+1}^2$ give $G_{N+1}\ge0$. [`C_step`](lean/Proof.lean#L1434)
@@ -87,7 +87,7 @@ So $G_N\ge0$ and $D_N:\ \sigma_{N+1}\tau_N^2\le\sigma_{N-1}\tau_{N+1}^2$ give $G
 **Second recursion.** $D_N$ follows from the linear form $L_N:\ \tau_N\le\sqrt{\sigma_{N-1}/\sigma_{N+1}}\cdot\tau_{N+1}$. Substituting the recursion for $\tau$ shows that $L_j$ passes to $L_{j+1}$ whenever
 
 $$
-\mathrm{Econd}(j):\quad \log\tfrac{j+1}{j}\;\sigma_j\Bigl(1-\sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\Bigr)\;\le\;\log\tfrac{j+2}{j+1}\;\sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\;\sigma_{j+1}\Bigl(1-\sqrt{\tfrac{\sigma_{j-1}}{\sigma_{j+1}}}\Bigr).
+\mathrm{Econd}(j):\quad \log\tfrac{j+1}{j}\cdot\sigma_j\Bigl(1-\sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\Bigr)\ \le\ \log\tfrac{j+2}{j+1}\cdot\sqrt{\tfrac{\sigma_j}{\sigma_{j+2}}}\cdot\sigma_{j+1}\Bigl(1-\sqrt{\tfrac{\sigma_{j-1}}{\sigma_{j+1}}}\Bigr).
 $$
 
 [`Econd`](lean/Proof.lean#L1460) · [`LD_step`](lean/Proof.lean#L1495)
@@ -160,7 +160,7 @@ The 2005 CWI report states Conjecture 1 in six forms, (A)–(F), and calls them 
 **Strictness.** For $n\ge 2$, $F_n$ is real analytic, because each power sum is a positive finite sum of exponentials. If a convex function equals a chord at an interior point, it is affine on that interval, and real analyticity would then make $F_n$ affine on the whole line. But $F_n(x)\to 0$ as $x\to-\infty$, while $F_n(0)=\log((n+1)/n)>0$. So $F_n$ is strictly convex. Analyticity also shows that any zeros of $F_n''$ are isolated. For $n=1$, the same conclusion follows directly from
 
 $$
-\frac{d^2}{dx^2}\log(1+2^x)=\frac{(\log 2)^2\,2^x}{(1+2^x)^2}>0.
+\frac{d^2}{dx^2}\log(1+2^x)=\frac{(\log 2)^2\cdot 2^x}{(1+2^x)^2}>0.
 $$
 
 The Lean theorem reads:

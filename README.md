@@ -8,9 +8,9 @@ The links to Lean lines, the badge and the Zenodo citation below refer to the pu
 
 [![Lean check](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/muhuuh/power-sum-ratios-lean/actions/workflows/lean.yml)
 
-In 2005, Jan van de Lune and Herman te Riele conjectured a pattern in sums of powers. **It is now proved for every list 1, 2, …, n and every real exponent, and the proof assistant Lean has checked the proof.**
+In 2005, Jan van de Lune and Herman te Riele conjectured a pattern in sums of powers. **It is now proved for every list 1, 2, …, n with at least two numbers and for every real exponent, and the proof assistant Lean has checked the proof.**
 
-You can see the pattern in averages. Add 3 to the list 1, 2. The ordinary average rises by 33%. Now square the numbers, average them and take the square root. This average rises by 37%. With cubes and cube roots it is 39%. The higher the power, the bigger the rise, and this holds for every list 1, 2, …, n.
+You can see the pattern in averages. Add 3 to the list 1, 2. The ordinary average rises by 33%. Now square the numbers, average them and take the square root. This average rises by 37%. With cubes and cube roots it is 39%. The higher the power, the bigger the rise, and this holds for every such list.
 
 [Illustrated guide](ONE_PAGER.md) · [Full mathematical proof](PROOF.md) · [Verify in Lean](VERIFY.md) · [History and credit](HISTORY.md) · [First edition · 9 December 2026](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) · [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538)
 
@@ -43,7 +43,7 @@ Now let 3 join the list 1, 2.
 
 The rise keeps growing with the power. For this list it approaches 50% but never gets there. A very high power sees almost only the largest number, and that goes from 2 to 3.
 
-**This happens for every list $1,2,\ldots,n$ and between any two powers.** It sounds obvious, but a similar statement about spread is false, as you will see [below](#how-the-proof-works). H. Alzer and A. A. Jagers asked the question about averages. For powers up to 1 it was answered in 2007. For larger powers, an equivalent question was still listed as unsolved in [2020](https://files.ele-math.com/articles/mia-23-105.pdf).
+**This happens for every list $1,2,\ldots,n$ with $n\ge2$ and between any two powers.** It sounds obvious, but a similar statement about spread is false, as you will see [below](#how-the-proof-works). H. Alzer and A. A. Jagers asked the question about averages. For powers up to 1 it was answered in 2007. For larger powers, an equivalent question was still listed as unsolved in [2020](https://files.ele-math.com/articles/mia-23-105.pdf).
 
 [More on the example](ONE_PAGER.md) · [How this follows from the theorem](PROOF.md#consequences)
 
@@ -135,7 +135,7 @@ $$
 |---|---|---|
 | $\log Q_n$ is convex for every $n\ge2$ | [`OMA.solution`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Proof.lean#L9521) | The question on [MathOverflow](https://mathoverflow.net/questions/107534), exactly as asked. We found no earlier published proof for all $n$. |
 | $\log Q_n$ is strictly convex for every $n\ge2$ | [`strict_log_convexity`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L269) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 1 in its first form. |
-| The rise of the power mean strictly increases with the power | [`alzer_jagers`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L282) | Alzer and Jagers. Proved by G. Bennett and P. Gao in 2007 for powers up to 1. New above 1. |
+| The rise of the power mean strictly increases with the power | [`alzer_jagers`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L282) | Alzer and Jagers. Proved by G. Bennett and P. Gao in 2007 for powers up to 1. We prove it for all powers. Above 1 we found no earlier proof in the [sources we checked](HISTORY.md#what-can-be-credited-to-this-work). |
 | Gao's quantity $P_n(r)$ strictly decreases for $r>1$ | [`gao_bennett`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Strict.lean#L288) | [Gao](https://arxiv.org/abs/0704.2025) notes that this is equivalent to a question of Bennett from 2007. |
 | $R_n$ is not log-convex, for any $n\ge1$ | [`second_conjecture_false`](https://github.com/muhuuh/power-sum-ratios-lean/blob/d92fa8df2528f464a7d765d1a462c9d2f7d374de/lean/Second.lean#L72) | [Van de Lune and te Riele](https://ir.cwi.nl/pub/10943), Conjecture 2, which claimed the opposite. We found no earlier disproof. |
 

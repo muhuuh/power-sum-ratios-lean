@@ -51,6 +51,14 @@ related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/pull/217918"
     relationship: adapts
     note: "Original proof of log-convexity. The formal statement and its author are credited in NOTICE."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/162473"
+    relationship: other
+    note: >-
+      Separate proof of log-convexity by other Left to Solve contributors, by a
+      different route. This pull request, merged on 4 December 2026, reduces the
+      claim to three hypotheses. The last of them was proved on 8 December,
+      one day after the original proof was merged and one day before its first
+      published edition. It is not used here.
 status:
   scope: >-
     Strict log-convexity and its two consequences for every integer n ≥ 2, and

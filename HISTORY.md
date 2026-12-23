@@ -29,7 +29,7 @@ The 9 December folder and the first commit here share the Git tree `4ebaf4e51e56
 
 **The second conjecture.** The disproof for every $n\ge1$ is new as far as we know. A web search on 23 December 2026 found no earlier one.
 
-**The power-mean ratio.** For exponents up to 1, the result belongs to Bennett and Gao. The range above 1 is new here. It answers Bennett's question through an equivalence noted by Gao. We know Bennett's paper only through Gao and Jameson.
+**The power-mean ratio.** For exponents up to 1, the result belongs to Bennett and Gao. We prove it for every nonzero exponent. For exponents above 1 we found no earlier proof. On 23 December 2026 we searched the web and went through the papers that zbMATH Open lists as citing Bennett (2007), Gao (2008) and Jameson (2020). We have not read Jameson's 2021 article *Two ways to generate monotonic sequences*, and we have not searched MathSciNet or Google Scholar. The result answers Bennett's question through an equivalence noted by Gao. We know Bennett's paper only through Gao and Jameson.
 
 **Small cases.** Arias de Reyna and van de Lune reported $2\le n\le10$ in 2010. Our proof does not use their computation.
 

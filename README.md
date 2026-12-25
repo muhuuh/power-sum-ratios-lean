@@ -175,3 +175,5 @@ GitHub repeats the check whenever the Lean files change. The badge at the top sh
 This is the first published, machine-checked proof that we know of. [Dates, evidence and limits of that claim](HISTORY.md)
 
 To cite this work, use [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538) or the [citation file](CITATION.cff). The files are available under the [Apache License 2.0](LICENSE). [Origin of each Lean file](NOTICE)
+
+**More proofs:** [Nikolov–Rafailov conjecture](https://github.com/muhuuh/nikolov-rafailov-lean) · [Fejes Tóth's conjecture](https://github.com/muhuuh/fejes-toth-angle-sums) · [Lih–Wang permanent conjecture](https://github.com/muhuuh/lih-wang-permanent) · [Three primes in arithmetic progression](https://github.com/muhuuh/prime-progressions-lean) · [Erdős Problem 967](https://github.com/muhuuh/erdos-967-lean) · [Erdős Problem 122](https://github.com/muhuuh/erdos-122-lean) · [All results](https://github.com/muhuuh/open_math_solved)

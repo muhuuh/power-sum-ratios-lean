@@ -6,7 +6,7 @@ In 2005, Jan van de Lune and Herman te Riele conjectured a pattern in sums of po
 
 You can see the pattern in averages. Add 3 to the list 1, 2. The ordinary average rises by 33%. Now square the numbers, average them and take the square root. This average rises by 37%. With cubes and cube roots it is 39%. The higher the power, the bigger the rise, and this holds for every such list.
 
-[Illustrated guide](ONE_PAGER.md) · [Full mathematical proof](PROOF.md) · [Verify in Lean](VERIFY.md) · [History and credit](HISTORY.md) · [First edition · 9 December 2026](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) · [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538)
+[Illustrated guide](ONE_PAGER.md) · [Full mathematical proof](PROOF.md) · [Verify in Lean](VERIFY.md) · [History and credit](HISTORY.md) · [Original proof · 6 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/217918) · [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538)
 
 [![Three curves are drawn as the exponent p rises from −4 to 10. Each shows by how many percent the power mean increases when the next whole number joins the list. For the list 1, 2 the increase is 33% at p = 1 and 44% at p = 10. All three curves keep rising.](figures/power-means.gif)](ONE_PAGER.md)
 
@@ -172,7 +172,7 @@ GitHub repeats the check whenever the Lean files change. The badge at the top sh
 - [@muhuuh](https://github.com/muhuuh) chose the problem and directed the work. Claude agents wrote the Lean proofs and these pages. [Left to Solve](https://lefttosolve.com/p/mo-107534) accepted the main proof on 7 December 2026.
 - On 8 December 2026, other Left to Solve contributors completed a [second proof](https://github.com/lefttosolve2/open-math-agents/pull/162473) by a different route.
 
-This is the first published, machine-checked proof that we know of. [Dates, evidence and limits of that claim](HISTORY.md)
+This is the first published, machine-checked proof that we know of, public since [6 December 2026](https://github.com/lefttosolve2/open-math-agents/pull/217918). [Dates, evidence and limits of that claim](HISTORY.md)
 
 To cite this work, use [DOI 10.5281/zenodo.25569538](https://doi.org/10.5281/zenodo.25569538) or the [citation file](CITATION.cff). The files are available under the [Apache License 2.0](LICENSE). [Origin of each Lean file](NOTICE)
 

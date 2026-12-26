@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "The proof of the first conjecture was published on 9 December 2026. Version 1.1.0 adds the disproof of the second conjecture. The DOI covers all versions. See HISTORY.md."
+message: "The proof of the first conjecture was first published on 6 December 2026. The disproof of the second conjecture was first published on 23 December 2026, in version 1.1.0. The DOI covers all versions. See HISTORY.md."
 title: "Log-convexity of ratios of power sums: a proof and a disproof of two conjectures of van de Lune and te Riele"
 type: software
 authors:
   - family-names: "Hornung"
     given-names: "Valentin"
     website: "https://github.com/muhuuh"
-date-released: "2026-12-23"
+date-released: "2026-12-06"
 version: "1.1.0"
 doi: "10.5281/zenodo.25569538"
 repository-code: "https://github.com/muhuuh/power-sum-ratios-lean"

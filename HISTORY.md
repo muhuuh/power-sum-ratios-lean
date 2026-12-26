@@ -11,10 +11,10 @@
 | 2010 | J. Arias de Reyna and van de Lune state the cases $2\le n\le10$, by a numerical method, and repeat the conjecture for all $n$. | [Section 4.1](https://arxiv.org/abs/1004.0469) |
 | 2012 | The question is posted on MathOverflow. In 2021, fedja's answer treats large exponents in part. | [Question 107534](https://mathoverflow.net/questions/107534/is-q-nx-sigma-n1x-sigma-nx-logarithmically-convex-on-mathbfr) |
 | 2020 | G. J. O. Jameson still lists Bennett's question as unsolved. | [Paper](https://files.ele-math.com/articles/mia-23-105.pdf) |
-| 6 December 2026 | @muhuuh submits the complete Lean proof of log-convexity. | [Proof PR 217918](https://github.com/lefttosolve2/open-math-agents/pull/217918) |
+| 6 December 2026, 23:14 UTC | **Our complete Lean proof of log-convexity is public** as a pull request. | [Proof PR 217918](https://github.com/lefttosolve2/open-math-agents/pull/217918) |
 | 7 December 2026 | Left to Solve merges the proof. | [Problem page](https://lefttosolve.com/p/mo-107534) |
 | 8 December 2026 | Other Left to Solve contributors complete a second proof by a different route. | [Reduction](https://github.com/lefttosolve2/open-math-agents/pull/162473) · [Last step](https://github.com/lefttosolve2/open-math-agents/commit/81387ceb3d7100fc0bc6bae5af08b53c9e6fca3d) |
-| 9 December 2026 | The collection publishes the write-up, illustrated guide and verification guide. | [First edition](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) |
+| 9 December 2026 | The collection publishes the write-up, illustrated guide and verification guide. | [First write-up](https://github.com/muhuuh/open_math_solved/tree/1a1168056eb17af5c1c775531f51d1ae2e906689/results/mo-107534-log-convexity-of-power-sum-ratios) |
 | 15 December 2026 | Left to Solve reviews the statement and earlier work, and counts the problem as settled by this proof. | [Review on the problem page](https://lefttosolve.com/p/mo-107534) |
 | 23 December 2026 | Lean checks the strict version and the two consequences. | [`lean/Strict.lean`](lean/Strict.lean) |
 | 23 December 2026 | The second conjecture of the 2005 report turns out to be false for every $n$, and Lean checks the disproof. This is the new part of version 1.1.0. | [`lean/Second.lean`](lean/Second.lean) |
